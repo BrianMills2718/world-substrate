@@ -94,7 +94,6 @@ Verdict: compliant, 2 pending
 - [x] freshness package is current: ok
 <!-- /planning-compliance-checklist -->
 
-
 This is the open-attempt plan’s own package. The repository package (`docs/planning/planning-package.json`, repo-wide page `proposals/planning-package/review-page/`) now uses this active plan and its I0/I1 acceptance entries. The packages share models, checks and the question ledger, and retain their own review records. Neither a repository-package nor a plan-package pass certifies production outcomes.
 
 Review page: [proposals/open-attempt/review-page/](../../proposals/open-attempt/review-page/index.html), live at
@@ -254,7 +253,6 @@ judged A4 and A9 passing (its TRACE_READ.md passes `scripts/check_trace_reads.py
 deferred. The claimed property is the requirement itself (an impossible attempt is refused with its cause,
 a chain finishes, skill sets the dice), never a count of passing tests.
 
-
 | Id | Requirement (source) | Fails when | Control | Status |
 | --- | --- | --- | --- | --- |
 | R1 | Residents can try anything their body can do (Brian 2026-10-24) | The interpreter quietly maps "fly the helicopter" to a safe move | `quoted_span` per role; A2 negative fixture; TRACE_READ samples ordinary attempts | Passing in part: the S1 live run TRACE_READ samples ordinary attempts and passes; A2 planned and not yet run (fixture run next) |
@@ -393,6 +391,7 @@ resident walk into the wall. The rules writer (`scripts/generate_causal_model.py
   the reaction-wave events; S3 adds the `roll` mechanic field and the event's `roll` record. Each slice
   updates ODD.md, `world_substrate_model.toml` and `tests/test_system_model.py` in the same pull request,
   and the drift test must fail on a renamed field before it passes.
+
 ## Trace visibility
 
 - Each run's `run-log.jsonl` records: the inputs (scenario text, world bundle hash, run seed); every step
@@ -411,6 +410,7 @@ claims the no-run exemption; this adoption commit alone is document-only and run
   `llm_client` trace ids, every event with dice) beside the run; `TRACE_READ.md` per round. The
   implementing agent reads every refused, unmatched and rolled attempt in the canonical run and a sample
   of ordinary ones before reporting.
+
 ## Capability reuse
 
 No catalogue entry fits, because `reuse_candidates.yml` and
@@ -526,12 +526,11 @@ Source: Brian's November 12 pre-implementation documentation goal; slice decompo
 | I0: complete actor-input boundary | Audit and constrain both policy paths, tools and continuation: observation, brief, summary, memory, recent events, offered actions, refusals and UI. Preserve open attempts when true executability is unknown. Depends on information-delivery target contract; J4 and E5 depend on I0 evidence. | Run/context view: select Actor mode and switch between Mara and Bo, then return to Analyst mode; open the source of each factual input, then continue and retry a delivery. Hidden report details stay absent from every unauthorized actor surface, including labels and errors; the analyst can inspect exact inputs. Broken: a filtered report appears in a global summary or resumed memory. |
 | I1: one concern without forced persuasion | After I0, represent independent actual condition, claim/delivery, actor-owned stance/assent and institutional hold under the guide's stated procedure. Reuse authoring, delivery and resident seams; preserve old scripted rules as fixtures. | Single-concern demonstration: open public dashboard, Mara's report, Bo's different report, their expressed responses, the review result and activation checks. Public hold legitimately implies failed validation here; private severity/remedy details differ. Delivery changes neither technical state nor assent. Passing revalidation clears only the technical hold. Broken: receiving a warning automatically withdraws support, or elapsed review time cures the defect. |
 
-Implementation merged in PR #379 at `f4b7afab183691df0e364a624a275876bcddb9ba`. The [I0/I1 acceptance entries](../planning/open-attempt/acceptance-criteria.json) use the existing World Builder Actor/Analyst controls. They remain built but unverified as complete deployed demonstrations until an inspected production run and working share link are recorded; no agent status substitutes for Brian's own judgment. [Repair evidence](../../evidence/i0-i1/repair-verification.txt) records focused checks, saved-world replay, exact counterexample review and privacy scan; [integration-2](../../evidence/i0-i1/local-integration-2/TRACE_READ.md) remains failed acceptance evidence. Reuse existing run/context views where possible; a new cognition framework or custom physical engine is outside scope. The benefit of I0 first is shared secrecy for influence and credentials; its cost is inspecting the complete input assembly before adding visible estimator behavior. I1 then addresses the original influence question with minimal new world structure. New adapters stay conditional on a concrete investigation. Scientific actor-model adequacy remains a separate empirical uncertainty, never an I0 leakage substitute.
-
+Implementation merged in PR #379 at `f4b7afab183691df0e364a624a275876bcddb9ba`. The [I0/I1 acceptance entries](../planning/open-attempt/acceptance-criteria.json) use the existing World Builder Actor/Analyst controls. They remain built but unverified as complete deployed demonstrations until an inspected production run and working share link are recorded; no agent status substitutes for Brian's own judgment. Repair evidence (`evidence/i0-i1/repair-verification.txt`, in git `c625220`) records focused checks, saved-world replay, exact counterexample review and privacy scan; integration-2 (`evidence/i0-i1/local-integration-2/TRACE_READ.md`, in git `c625220`) remains failed acceptance evidence. Reuse existing run/context views where possible; a new cognition framework or custom physical engine is outside scope. The benefit of I0 first is shared secrecy for influence and credentials; its cost is inspecting the complete input assembly before adding visible estimator behavior. I1 then addresses the original influence question with minimal new world structure. New adapters stay conditional on a concrete investigation. Scientific actor-model adequacy remains a separate empirical uncertainty, never an I0 leakage substitute.
 
 ## Whole-attempt coverage follow-up (Q36)
 
-Source: Brian, 2026-11-13, “i approve proceed”, following the recommendation to resolve the retained compound-attempt counterexample. Technical design inferred by agent from [production5](../../evidence/i0-i1/deployed-integration-5/TRACE_READ.md). This bounded implementation is authorized; it does not reopen unrelated roadmap work.
+Source: Brian, 2026-11-13, “i approve proceed”, following the recommendation to resolve the retained compound-attempt counterexample. Technical design inferred by agent from production5 (`evidence/i0-i1/deployed-integration-5/TRACE_READ.md`, in git `c625220`). This bounded implementation is authorized; it does not reopen unrelated roadmap work.
 
 **Selected contract:** keep one installed operation per attempt. Identify the concrete means rather than substitute its goal: Mara's recording of concern is not withdrawal of prior assent. True independent operations require decomposition unless an installed composite covers the whole request. Quoted speech, coordinated instruments and expected consequences do not create additional operations. An impossible single action still reaches the rules. A fresh response must explicitly assess whole-attempt coverage, with exact quoted evidence; invalid or incomplete coverage preserves the attempt but executes no part and cannot create a new rule or deliver a request. The actor receives safe clarification, with full diagnostics restricted to analyst evidence. Historical records remain unassessed rather than retroactively certified.
 
@@ -539,12 +538,11 @@ Source: Brian, 2026-11-13, “i approve proceed”, following the recommendation
 
 **Reviewable result:** the existing attempt detail explains that no part was carried out and asks for one concrete operation. Analyst detail preserves the text and coverage. Test both resident information modes, judge enabled/disabled, no request delivery, installed-composite acceptance and ordinary missing-rule routing. This is a correction through the existing interpreter/runner/UI seams; no engine, scheduler or cognition capability is added.
 
-Bounded evidence: [whole-attempt trace read](../../evidence/open-attempt/whole-attempt-coverage/TRACE_READ.md). Three native interpreter calls cost measured $0.00097666: the exact Mara case records concern, the repair control is unchanged, and the true compound is safely rejected after the model omits required quote evidence. Actual restored-world engine replay commits only Mara's stance, while the compound branch changes nothing and calls no judge. These are recorded-input checks, not a fresh autonomous policy run. A4 retains the visible clarification and unchanged-state demonstration without claiming its older full inspector requirement complete. [Open the compound replay](../../proposals/open-attempt/review-page/coverage-compound.html) and [Mara replay](../../proposals/open-attempt/review-page/coverage-mara.html).
-
+Bounded evidence: whole-attempt trace read (`evidence/open-attempt/whole-attempt-coverage/TRACE_READ.md`, in git `c625220`). Three native interpreter calls cost measured $0.00097666: the exact Mara case records concern, the repair control is unchanged, and the true compound is safely rejected after the model omits required quote evidence. Actual restored-world engine replay commits only Mara's stance, while the compound branch changes nothing and calls no judge. These are recorded-input checks, not a fresh autonomous policy run. A4 retains the visible clarification and unchanged-state demonstration without claiming its older full inspector requirement complete. [Open the compound replay](../../proposals/open-attempt/review-page/coverage-compound.html) and [Mara replay](../../proposals/open-attempt/review-page/coverage-mara.html).
 
 ## Preserve polarity and public referents (Q36 correction)
 
-Source: Brian,2026-11-13,“i approve”, after the fresh six-round run identified negation and authority binding as the next repair. [Retained failure evidence](../../evidence/i0-i1/visible-run-20261113/TRACE_READ.md):23481/23493 turn non-assent into positive assent;23480 confuses Ari with his separate authority object.
+Source: Brian,2026-11-13,“i approve”, after the fresh six-round run identified negation and authority binding as the next repair. Retained failure evidence (`evidence/i0-i1/visible-run-20261113/TRACE_READ.md`, in git `c625220`):23481/23493 turn non-assent into positive assent;23480 confuses Ari with his separate authority object.
 
 Selected bounded repair: keep the existing single-call interpreter and match the complete operation's object, polarity and qualifications. Distinguish the actor from their owned roles/objects. Preserve visible public example bindings using the same actor_page projection already supplied to the actor; strip hidden only/from fillers and do not expose unseen form descriptions. Examples help resolve references but do not override explicit arguments or decide feasibility. No prose-regex guard, second model stage, new engine, role database or world regeneration is introduced.
 

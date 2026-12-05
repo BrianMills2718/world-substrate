@@ -17,7 +17,7 @@ trace in the repository was a scripted controller selecting from `discover()`.
 Authorized with a $2 spend cap. Actual spend: **$0.005** across 16 model calls
 (`openrouter/openai/gpt-5.6-luna`, `reasoning_effort=low`).
 
-Evidence: [`evidence/m5/llm-policy-v0.json`](../../evidence/m5/llm-policy-v0.json).
+Evidence: `evidence/m5/llm-policy-v0.json` (`evidence/m5/llm-policy-v0.json`, in git `c625220`).
 Reproduce the seam without spending anything: `python -m pytest tests/test_policy_seam.py`.
 Re-run the comparison: `python scripts/run_llm_policy.py --compare --turns 16`.
 
@@ -120,7 +120,7 @@ destroys the value of a vessel's contents is marked in the affordance list. The
 obvious question is whether the model still walks into the trap, so the same
 comparison was re-run against the repaired seam. Same model, same world, same
 16 turns. Cost: **$0.0045**. Evidence:
-[`evidence/m5/llm-policy-postfix-v1.json`](../../evidence/m5/llm-policy-postfix-v1.json).
+`evidence/m5/llm-policy-postfix-v1.json` (`evidence/m5/llm-policy-postfix-v1.json`, in git `c625220`).
 
 | | original | after the fixes |
 | --- | --- | --- |
@@ -167,9 +167,9 @@ policy.
 
 | run | what the affordance list showed | final health | turns where belief contradicted state |
 | --- | --- | --- | --- |
-| [v0](../../evidence/m5/llm-policy-v0.json) | action names only | 60 | 5 |
-| [v1](../../evidence/m5/llm-policy-postfix-v1.json) | + process progress, + value destroyed | 80 | 2 |
-| [v2](../../evidence/m5/llm-policy-warned-v2.json) | + the rule's own warnings | **100** | 2 |
+| v0 (`evidence/m5/llm-policy-v0.json`, in git `c625220`) | action names only | 60 | 5 |
+| v1 (`evidence/m5/llm-policy-postfix-v1.json`, in git `c625220`) | + process progress, + value destroyed | 80 | 2 |
+| v2 (`evidence/m5/llm-policy-warned-v2.json`, in git `c625220`) | + the rule's own warnings | **100** | 2 |
 
 The no-foresight baseline is 4 in all three.
 
@@ -188,9 +188,9 @@ Cost: $0.0045 for v1, $0.0043 for v2.
 
 Rendered side by side, belief against replayed world state, by
 `scripts/render_belief_vs_truth.py`:
-[v0](../../evidence/renders/belief-vs-truth-v0.html),
-[v1](../../evidence/renders/belief-vs-truth-v1.html),
-[v2](../../evidence/renders/belief-vs-truth-v2.html). No model is called to
+v0 (`evidence/renders/belief-vs-truth-v0.html`, in git `c625220`),
+v1 (`evidence/renders/belief-vs-truth-v1.html`, in git `c625220`),
+v2 (`evidence/renders/belief-vs-truth-v2.html`, in git `c625220`). No model is called to
 build those; the engine is deterministic, so replaying the recorded actions
 recovers exact state at every turn.
 
@@ -211,9 +211,9 @@ commit since M1 and no two live policies had ever exercised any of it. Both
 Castaway actors were seated with the same model, deciding independently from
 their own pages, with no channel between them but the world. Ten turns,
 **$0.00598**. Evidence:
-[`evidence/m5/contested-llm-v0.json`](../../evidence/m5/contested-llm-v0.json),
+`evidence/m5/contested-llm-v0.json` (`evidence/m5/contested-llm-v0.json`, in git `c625220`),
 rendered at
-[`evidence/renders/two-agents-one-world.html`](../../evidence/renders/two-agents-one-world.html).
+`evidence/renders/two-agents-one-world.html` (`evidence/renders/two-agents-one-world.html`, in git `c625220`).
 
 **Turn 1.** Both independently decide to fill the pot. Robinson commits first.
 Friday's plan — *"Fill the clay pot with a substantial amount of unsafe water so

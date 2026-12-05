@@ -74,10 +74,10 @@ Each spec keeps the wording of the contract it was folded from on 2026-11-09 and
   [/goal launcher](plans/open-attempt.goal.md). S1 and S2 built; S3 (skill rolls) not built.
 - [Goal: one World Builder UI](goals/unified-world-ux.md) (describe in dialogue, build, watch live, play back, branch, reopen; Brian, 2026-11-16).
 - [Spec: one World Builder UI](plans/unified-world-ux-spec.md) (shell, states, build order). Evidence (2026-11-17):
-  [ten-group world built and run on the live page](../evidence/ui/unified-world-ux-20261117/TRACE_READ.md)
-  and [compared with its source](../evidence/ui/unified-world-ux-20261117/SOURCE_COMPARISON.md),
-  [paused at round 4](../evidence/ui/unified-world-ux-20261117-pause-at-round-4/TRACE_READ.md),
-  [branched with a change](../evidence/ui/unified-world-ux-20261117-branch-with-change/TRACE_READ.md).
+  ten-group world built and run on the live page (`evidence/ui/unified-world-ux-20261117/TRACE_READ.md`, in git `c625220`)
+  and compared with its source (`evidence/ui/unified-world-ux-20261117/SOURCE_COMPARISON.md`, in git `c625220`),
+  paused at round 4 (`evidence/ui/unified-world-ux-20261117-pause-at-round-4/TRACE_READ.md`, in git `c625220`),
+  branched with a change (`evidence/ui/unified-world-ux-20261117-branch-with-change/TRACE_READ.md`, in git `c625220`).
 - [Plan: simple run view](plans/simple-run-story.md) (one page): a round-by-round story as the default view.
 - [Plan: worlds declare their own laws](plans/declared_laws.md) and its
   [/goal launcher](plans/declared-laws.goal.md). S1 to S3 built; S4 under way; S5 follows the plain-version comparison (Q60).
@@ -125,8 +125,8 @@ plan, audit, research note and architecture page with its successor and the comm
 - [World Builder checks that cost real model money](../scripts/e2e/README.md)
 - [Vendored scripts: the shared graph viewer](../scripts/vendor/README.md)
 - [Castaway fixture provenance](../tests/fixtures/castaway/README.md)
-- Replacement-first spikes (2026-10-05): [Concordia](../spikes/replacement-2026-10/concordia/README.md),
-  [Mesa](../spikes/replacement-2026-10/mesa/README.md), [PDDL](../spikes/replacement-2026-10/pddl/README.md)
+- Replacement-first spikes (2026-10-05): Concordia (`spikes/replacement-2026-10/concordia/README.md`, in git `c625220`),
+  Mesa (`spikes/replacement-2026-10/mesa/README.md`, in git `c625220`), PDDL (`spikes/replacement-2026-10/pddl/README.md`, in git `c625220`)
 - [YuLan-OneSim on the Waltzman scenario (2026-10-08)](../spikes/any-scenario-2026-10/evidence/onesim-comparison.md)
 
 ## 8. Run evidence
@@ -136,79 +136,79 @@ Every run reported as evidence is a folder with `run-log.jsonl` and a `TRACE_REA
 
 **AI judge plan**
 
-- J0, knock-on effects with no cap: [fifty chains of a hundred links](../evidence/ai-judge/j0/fifty-chains/TRACE_READ.md),
-  [a loop that ends](../evidence/ai-judge/j0/loop/TRACE_READ.md),
-  [a step blocked by a truck with no fuel](../evidence/ai-judge/j0/truck-without-fuel/TRACE_READ.md),
-  [a run refused at the old limit of 32](../evidence/ai-judge/j0/wind-chain-old-limit/TRACE_READ.md),
-  [the same world with no cap](../evidence/ai-judge/j0/wind-chain-now/TRACE_READ.md);
-  live share links in [live-shares.json](../evidence/ai-judge/j0/live-shares.json)
+- J0, knock-on effects with no cap: fifty chains of a hundred links (`evidence/ai-judge/j0/fifty-chains/TRACE_READ.md`, in git `c625220`),
+  a loop that ends (`evidence/ai-judge/j0/loop/TRACE_READ.md`, in git `c625220`),
+  a step blocked by a truck with no fuel (`evidence/ai-judge/j0/truck-without-fuel/TRACE_READ.md`, in git `c625220`),
+  a run refused at the old limit of 32 (`evidence/ai-judge/j0/wind-chain-old-limit/TRACE_READ.md`, in git `c625220`),
+  the same world with no cap (`evidence/ai-judge/j0/wind-chain-now/TRACE_READ.md`, in git `c625220`);
+  live share links in live-shares.json (`evidence/ai-judge/j0/live-shares.json`, in git `c625220`)
 
 **Declared-laws plan**
 
-- S1: [pencil build with declared laws](../evidence/declared-laws/s1-pencil/TRACE_READ.md)
-- S2: [enforced laws](../evidence/declared-laws/s2-pencil/TRACE_READ.md),
-  [the redesign keeps its laws](../evidence/declared-laws/s2-pencil-2/TRACE_READ.md),
-  [breaches lost, one unread attempt](../evidence/declared-laws/s2-pencil-3/TRACE_READ.md)
-- S3: [which model reviews the rules (Q44)](../evidence/declared-laws/s3-review-choice/README.md),
-  [the review ran, an unreviewed try was kept](../evidence/declared-laws/s3-pencil/TRACE_READ.md),
-  [no review ran](../evidence/declared-laws/s3-pencil-2/TRACE_READ.md),
-  [the review named the gap; the compiler refused the fix](../evidence/declared-laws/s3-pencil-3/TRACE_READ.md),
-  [the whole chain ran live](../evidence/declared-laws/s3-pencil-4/TRACE_READ.md)
-- S4: [café build](../evidence/declared-laws/s4-cafe/TRACE_READ.md),
-  [Waltzman build](../evidence/declared-laws/s4-waltzman/TRACE_READ.md),
-  [Waltzman rebuild with laws and review](../evidence/declared-laws/s4-waltzman-2/TRACE_READ.md),
-  [Waltzman rebuild with the concern-filling fix](../evidence/declared-laws/s4-waltzman-3/TRACE_READ.md),
+- S1: pencil build with declared laws (`evidence/declared-laws/s1-pencil/TRACE_READ.md`, in git `c625220`)
+- S2: enforced laws (`evidence/declared-laws/s2-pencil/TRACE_READ.md`, in git `c625220`),
+  the redesign keeps its laws (`evidence/declared-laws/s2-pencil-2/TRACE_READ.md`, in git `c625220`),
+  breaches lost, one unread attempt (`evidence/declared-laws/s2-pencil-3/TRACE_READ.md`, in git `c625220`)
+- S3: which model reviews the rules (Q44) (`evidence/declared-laws/s3-review-choice/README.md`, in git `c625220`),
+  the review ran, an unreviewed try was kept (`evidence/declared-laws/s3-pencil/TRACE_READ.md`, in git `c625220`),
+  no review ran (`evidence/declared-laws/s3-pencil-2/TRACE_READ.md`, in git `c625220`),
+  the review named the gap; the compiler refused the fix (`evidence/declared-laws/s3-pencil-3/TRACE_READ.md`, in git `c625220`),
+  the whole chain ran live (`evidence/declared-laws/s3-pencil-4/TRACE_READ.md`, in git `c625220`)
+- S4: café build (`evidence/declared-laws/s4-cafe/TRACE_READ.md`, in git `c625220`),
+  Waltzman build (`evidence/declared-laws/s4-waltzman/TRACE_READ.md`, in git `c625220`),
+  Waltzman rebuild with laws and review (`evidence/declared-laws/s4-waltzman-2/TRACE_READ.md`, in git `c625220`),
+  Waltzman rebuild with the concern-filling fix (`evidence/declared-laws/s4-waltzman-3/TRACE_READ.md`, in git `c625220`),
   [Waltzman rebuild on deploy 9ce50b3, round 1 only](../evidence/declared-laws/s4-waltzman-4/TRACE_READ.md),
-  [Waltzman rebuild on deploy dae881b, 10 rules kept but never offered](../evidence/declared-laws/s4-waltzman-5/TRACE_READ.md),
-  [Waltzman rebuild on deploy 3df64b3, every generated move offered and played, no decision](../evidence/declared-laws/s4-waltzman-6/TRACE_READ.md)
-- Requests and wording: [a request build stopped after round 1](../evidence/declared-laws/s5-requests/TRACE_READ.md),
-  [seller wording replay](../evidence/declared-laws/seller-wording/README.md),
-  [every unread attempt replayed](../evidence/declared-laws/unmatched-replay/README.md),
-  [requests reach the person asked](../evidence/declared-laws/request-replay/README.md)
+  Waltzman rebuild on deploy dae881b, 10 rules kept but never offered (`evidence/declared-laws/s4-waltzman-5/TRACE_READ.md`, in git `c625220`),
+  Waltzman rebuild on deploy 3df64b3, every generated move offered and played, no decision (`evidence/declared-laws/s4-waltzman-6/TRACE_READ.md`, in git `c625220`)
+- Requests and wording: a request build stopped after round 1 (`evidence/declared-laws/s5-requests/TRACE_READ.md`, in git `c625220`),
+  seller wording replay (`evidence/declared-laws/seller-wording/README.md`, in git `c625220`),
+  every unread attempt replayed (`evidence/declared-laws/unmatched-replay/README.md`, in git `c625220`),
+  requests reach the person asked (`evidence/declared-laws/request-replay/README.md`, in git `c625220`)
 
 **Open-attempt plan**
 
-- [S1 airfield, scripted moves](../evidence/open-attempt/s1-airfield-scripted/TRACE_READ.md),
-  [S1 airfield with AI residents](../evidence/open-attempt/s1-airfield/TRACE_READ.md),
-  [S2 airfield with AI residents](../evidence/open-attempt/s2-airfield/TRACE_READ.md)
-- [Q23: do generated moves check walls?](../evidence/open-attempt/q23/README.md),
-  [Q28: does the glass chain reuse the library's damage processes?](../evidence/open-attempt/q28/README.md)
+- S1 airfield, scripted moves (`evidence/open-attempt/s1-airfield-scripted/TRACE_READ.md`, in git `c625220`),
+  S1 airfield with AI residents (`evidence/open-attempt/s1-airfield/TRACE_READ.md`, in git `c625220`),
+  S2 airfield with AI residents (`evidence/open-attempt/s2-airfield/TRACE_READ.md`, in git `c625220`)
+- Q23: do generated moves check walls? (`evidence/open-attempt/q23/README.md`, in git `c625220`),
+  Q28: does the glass chain reuse the library's damage processes? (`evidence/open-attempt/q28/README.md`, in git `c625220`)
 
 **Build-quality fixes (2026-10-26 to 2026-10-28)**
 
-- [Airfield build after the build-quality fixes](../evidence/build-quality/README.md),
-  [model more: money, prices, distances](../evidence/model-more/README.md),
-  [vanishing goods](../evidence/vanishing-goods/README.md),
-  [physical moves, hand-offs and cash](../evidence/physical-moves/README.md),
-  [knock-on targets](../evidence/knock-on-targets/README.md),
-  [unsourced inputs and one-unit sales](../evidence/unsourced-inputs/README.md)
-- Pencil trace reads: [pencil4](../evidence/pencil4-trace-audit/TRACE_READ.md),
-  [pencil5](../evidence/pencil5-trace-audit/TRACE_READ.md),
-  [pencil7](../evidence/pencil7-trace-audit/TRACE_READ.md),
-  [pencil8](../evidence/pencil8-trace-audit/TRACE_READ.md),
-  [pencil9](../evidence/pencil9-trace-audit/TRACE_READ.md),
-  [pencil10](../evidence/pencil10-trace-audit/TRACE_READ.md),
-  [pencil12](../evidence/pencil12-trace-audit/TRACE_READ.md),
-  [pencil13](../evidence/pencil13-trace-audit/TRACE_READ.md),
-  [pencil14 build failure](../evidence/pencil14-build-failure/README.md)
+- Airfield build after the build-quality fixes (`evidence/build-quality/README.md`, in git `c625220`),
+  model more: money, prices, distances (`evidence/model-more/README.md`, in git `c625220`),
+  vanishing goods (`evidence/vanishing-goods/README.md`, in git `c625220`),
+  physical moves, hand-offs and cash (`evidence/physical-moves/README.md`, in git `c625220`),
+  knock-on targets (`evidence/knock-on-targets/README.md`, in git `c625220`),
+  unsourced inputs and one-unit sales (`evidence/unsourced-inputs/README.md`, in git `c625220`)
+- Pencil trace reads: pencil4 (`evidence/pencil4-trace-audit/TRACE_READ.md`, in git `c625220`),
+  pencil5 (`evidence/pencil5-trace-audit/TRACE_READ.md`, in git `c625220`),
+  pencil7 (`evidence/pencil7-trace-audit/TRACE_READ.md`, in git `c625220`),
+  pencil8 (`evidence/pencil8-trace-audit/TRACE_READ.md`, in git `c625220`),
+  pencil9 (`evidence/pencil9-trace-audit/TRACE_READ.md`, in git `c625220`),
+  pencil10 (`evidence/pencil10-trace-audit/TRACE_READ.md`, in git `c625220`),
+  pencil12 (`evidence/pencil12-trace-audit/TRACE_READ.md`, in git `c625220`),
+  pencil13 (`evidence/pencil13-trace-audit/TRACE_READ.md`, in git `c625220`),
+  pencil14 build failure (`evidence/pencil14-build-failure/README.md`, in git `c625220`)
 
 **Waltzman runs (2026-10-16 to 2026-10-23)**
 
-- [Every Waltzman test run on the test service](../evidence/best-of-all-worlds/RUNS.md)
-- [gpt-6-luna for World Builder rules](../evidence/luna-rules-2026-10-23/TRACE_READ.md)
-- Belief and traces: [c1r18](../evidence/waltzman-belief-and-traces/c1r18/TRACE_READ.md),
-  [c1r19](../evidence/waltzman-belief-and-traces/c1r19/TRACE_READ.md),
-  [c1r20](../evidence/waltzman-belief-and-traces/c1r20/TRACE_READ.md),
-  [c4-run21](../evidence/waltzman-belief-and-traces/c4-run21/TRACE_READ.md),
-  [C5 at 9bfa8d3](../evidence/waltzman-belief-and-traces/c5-9bfa8d3/README.md)
-- Tasks that fail part-way: [c1r21](../evidence/waltzman-tasks-slice2/c1r21/TRACE_READ.md),
-  [c1r22](../evidence/waltzman-tasks-slice2/c1r22/TRACE_READ.md),
-  [c1r23](../evidence/waltzman-tasks-slice2/c1r23/TRACE_READ.md),
+- Every Waltzman test run on the test service (`evidence/best-of-all-worlds/RUNS.md`, in git `c625220`)
+- gpt-6-luna for World Builder rules (`evidence/luna-rules-2026-10-23/TRACE_READ.md`, in git `c625220`)
+- Belief and traces: c1r18 (`evidence/waltzman-belief-and-traces/c1r18/TRACE_READ.md`, in git `c625220`),
+  c1r19 (`evidence/waltzman-belief-and-traces/c1r19/TRACE_READ.md`, in git `c625220`),
+  c1r20 (`evidence/waltzman-belief-and-traces/c1r20/TRACE_READ.md`, in git `c625220`),
+  c4-run21 (`evidence/waltzman-belief-and-traces/c4-run21/TRACE_READ.md`, in git `c625220`),
+  C5 at 9bfa8d3 (`evidence/waltzman-belief-and-traces/c5-9bfa8d3/README.md`, in git `c625220`)
+- Tasks that fail part-way: c1r21 (`evidence/waltzman-tasks-slice2/c1r21/TRACE_READ.md`, in git `c625220`),
+  c1r22 (`evidence/waltzman-tasks-slice2/c1r22/TRACE_READ.md`, in git `c625220`),
+  c1r23 (`evidence/waltzman-tasks-slice2/c1r23/TRACE_READ.md`, in git `c625220`),
   [c1r24](../evidence/waltzman-tasks-slice2/c1r24/TRACE_READ.md)
 
 **Earlier milestones**
 
-- [Waltzman stakeholder promotion (2026-09-09)](../evidence/waltzman/public-promotion-2026-09-09.md)
+- Waltzman stakeholder promotion (2026-09-09) (`evidence/waltzman/public-promotion-2026-09-09.md`, in git `c625220`)
 - [M1 freshwater review](../evidence/m1/freshwater-v0.md)
 
 ## Older documents

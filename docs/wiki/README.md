@@ -114,10 +114,10 @@ Every run reported as evidence is a folder with `run-log.jsonl` and a `TRACE_REA
 The evidence most often needed:
 
 - the declared-laws builds, S1 to S4, including the Waltzman rebuild of 2026-11-04
-  ([s4-waltzman-3](../../evidence/declared-laws/s4-waltzman-3/TRACE_READ.md));
-- the open-attempt airfield runs ([S2](../../evidence/open-attempt/s2-airfield/TRACE_READ.md));
+  (s4-waltzman-3 (`evidence/declared-laws/s4-waltzman-3/TRACE_READ.md`, in git `c625220`));
+- the open-attempt airfield runs (S2 (`evidence/open-attempt/s2-airfield/TRACE_READ.md`, in git `c625220`));
 - the gpt-6-luna rules measurement: 23 of 24 builds reached their finish line, 19 of 24 also faithful, at
-  $0.0032 per build ([trace read](../../evidence/luna-rules-2026-10-23/TRACE_READ.md));
+  $0.0032 per build (trace read (`evidence/luna-rules-2026-10-23/TRACE_READ.md`, in git `c625220`));
 - three replicated Kitchen full-service traces (`evidence/kitchen/full-service-replication-v1-summary.json`);
 - the Waltzman reference world's blocked baseline and intervention fork (`evidence/waltzman/`).
 
