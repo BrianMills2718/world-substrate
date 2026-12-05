@@ -20,7 +20,7 @@ without a planted omission — a failed vessel cannot retain its contents — an
 the question is what the assays say about an honestly-authored mechanic: what
 they add, and where they go silent.
 
-Evidence: [`evidence/m4/spill-assay-v0.json`](../../evidence/m4/spill-assay-v0.json),
+Evidence: `evidence/m4/spill-assay-v0.json` (`evidence/m4/spill-assay-v0.json`, in git `c625220`),
 reproduced by `python scripts/run_spill_assay_probe.py --check`.
 
 ## The mechanic

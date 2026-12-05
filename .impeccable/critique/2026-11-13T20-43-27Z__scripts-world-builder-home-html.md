@@ -17,7 +17,7 @@ Source: Brian, 2026-11-13: “the ui is bascially unusuable”; request to asses
 
 The previous 78 local/77 live checks establish the bounded attempt inspector behavior. They do not establish that the whole run can be understood or investigated. This review finds that the primary viewing journey fails despite the controls working.
 
-[Retained evidence](../../evidence/ui/usability-review-20261113/) contains the reports, screenshots, geometry and pinned primary-source receipt named below.
+Retained evidence (`evidence/ui/usability-review-20261113/`, in git `c625220`) contains the reports, screenshots, geometry and pinned primary-source receipt named below.
 
 ## Verdict and priorities
 

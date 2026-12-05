@@ -21,7 +21,7 @@ It was run adversarially on purpose. The authored mechanic is genuinely useful
 and its package is a good-faith declaration; the omission is the kind a
 competent author actually makes, not a strawman.
 
-Evidence: [`evidence/m3/overheat-authoring-v0.json`](../../evidence/m3/overheat-authoring-v0.json),
+Evidence: `evidence/m3/overheat-authoring-v0.json` (`evidence/m3/overheat-authoring-v0.json`, in git `c625220`),
 reproduced by `python scripts/run_overheat_assay_probe.py --check`.
 
 ## The authored mechanic
@@ -160,7 +160,6 @@ author did not choose.
    narrows it accordingly; the contract should say so.
 3. Vessel destruction needs a contents consequence. That is a second authored
    mechanic, and a natural M4 subject.
-
 
 ## Corrections and follow-up, 2026-09-04
 
