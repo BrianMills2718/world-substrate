@@ -27,3 +27,18 @@ Use actual retained native data for scene/projection checks and a controlled per
 Natural-language interventions and starting-condition configuration are future features. There are no enabled controls implying those capabilities in this implementation.
 
 Inhabited worlds: a place-scoped entity is perceived only from its place; delivered reports, global knowledge and memories are separate from what a person physically sees. The scene shows each person’s recorded place and each door’s recorded state; room layout stays illustrative (topology, not coordinates).
+
+## Simple and advanced run views
+
+Shipped from the simple-run-story plan (retired at `fc4d883`; spec in `openspec/specs/world-builder-page/spec.md`):
+
+- **Simple view (default):** one-sentence world description, outcome bar, branch support chart, and "What happened, round by round" — one to three plain sentences per round from `POST /story` (`scripts/run_story.py`), cached per checkpoint in `catalog_stories` (`world_catalog.py`, separate from canonical checkpoint state) with every sentence required to cite real recorded event IDs (unsupported sentences dropped and counted).
+- **Advanced view:** one click away (`Advanced view` toggle), preserving the full event inspector, original words, interpretation, refusal checks, actor inputs, and graph.
+
+## Canvas-first rules and remaining UI priorities
+
+Distilled from the retired UI survey, reference gallery, and Waltzman UI comparison (`docs/research/ui-survey-20261117.md`, `docs/research/ui-comparison-waltzman-20261117.md`, `docs/research/ui-references/README.md`, `docs/plans/unified-world-ux-spec.md`, `docs/goals/unified-world-ux.md` at `fc4d883`):
+
+- **Canvas-first layout:** the world canvas is primary; inspection panels open on selection and can be dismissed; time controls sit in one compact bottom transport bar; non-destructive per-round checkpoints and auto-pause on inactivity keep live runs safe.
+- **Plain labels and accessibility:** "What if" instead of "branch/checkpoint"; styled 150 ms hover/focus tooltips on every control plus phone tap help; blue circle (allowed), orange square (refused), grey ring (no move) with words and shapes; keyboard shortcuts (Space pause, arrows step) and >=24x24 px targets.
+- **Top five improvements identified against earlier Waltzman UIs:** (1) always-visible outcome strip following the round scrubber (support/conditional/undecided, decision/deployment status, deadline); (2) numeric branch-comparison chart of support over rounds with the fork round marked; (3) current values displayed on stage for key decision objects; (4) readout summary surfaced above the map with clickable event IDs; (5) focused per-round graph as the default view, with the whole network one click away.

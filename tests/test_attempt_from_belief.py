@@ -16,7 +16,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 REPO = Path(__file__).resolve().parents[1]
-TRUCK = REPO / "spikes/any-scenario-2026-10/evidence/truck"
+TRUCK = Path(__file__).resolve().parent / "fixtures/scenario_spec/truck_world.json"
 WALTZMAN = Path(__file__).resolve().parent / "fixtures/c1r18_waltzman_world.json"
 PENCIL = Path(__file__).resolve().parent / "fixtures/pencil-c4-run17.json"
 sys.path[:0] = [str(REPO / "spikes/any-scenario-2026-10")]
@@ -27,10 +27,11 @@ from spec_pipeline import merge_causal  # noqa: E402
 
 
 def _truck(fuel: float | None = None) -> tuple[dict, dict]:
-    bundle = json.loads((TRUCK / "bundle.json").read_text())
+    data = json.loads(TRUCK.read_text())
+    bundle = data["bundle"]
     if fuel is not None:
         next(e for e in bundle["entities"] if e["id"] == "delivery-vehicle")["components"]["vehicle"]["fuel"] = fuel
-    return bundle, json.loads((TRUCK / "causal.json").read_text())
+    return bundle, data["causal_model"]
 
 
 def _tasks(trace: dict) -> list[dict]:

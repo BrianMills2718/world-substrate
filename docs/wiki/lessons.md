@@ -135,3 +135,25 @@ their general purpose (`docs/audits/m6-second-world.md` at `5d26e7c`).
 
 **Instead.** Prove generality with a second, different world, and represent the distinction a law must
 check rather than leaving it in a label.
+
+## Earlier lessons carried from the 2026-12-05 consolidation (`fc4d883`)
+
+Restore any retired document or spike artifact below with `git show fc4d883:<path>`.
+
+## 14. Do not stipulate social outcomes the simulator is meant to test
+
+**What happened.** The Waltzman lineage review (`docs/audits/waltzman-lineage-review-2026-11-07.md` at `fc4d883`) found that `compile_spec.py` automatically turned support conditional when an open concern arrived and resolved remedies on a timer without requiring substantive legal/technical work. Local activity/passing checks substituted for the product goal of testing how social mechanisms operate.
+
+**Instead.** Keep represented world conditions, delivered claims, actor beliefs/stances, and institutional holds separate (implemented for I0/I1 in `independent_decision`). State the discriminating question before authoring, keep desired outcomes out of resident prompts, and compare generated-rule paths against a plain baseline before adding bespoke compiler families.
+
+## 15. UI comprehension requires custom tooltips, visible outcome state, and filtering no-op moves
+
+**What happened.** Owner critiques and UI comparisons (`docs/VISUAL_FEEDBACK.md`, `docs/research/ui-comparison-waltzman-20261117.md`, `docs/research/ui-survey-20261117.md` at `fc4d883`) showed that native HTML `title` tooltips fail on hover and phones, bookkeeping-only no-op moves made stuck worlds look busy, a missing drop rule caused 178-round loops, and shared runs hid outcome values (support counts, deadline, deployment status) behind a crowded 71-box graph.
+
+**Instead.** Use styled 150 ms hover/focus tooltips plus phone tap help (`scripts/e2e/world_builder_e2e.mjs tooltips`); dry-run and drop no-op moves that only mutate engine bookkeeping; auto-pause runaway loops every 100 rounds; keep an always-visible outcome strip and focused per-round graph by default; use blue, orange, and grey with words and shapes, never red against green.
+
+## 16. Borrow checkable intermediate forms, not whole external simulation runtimes
+
+**What happened.** Testing YuLan-OneSim on the Waltzman scenario (`spikes/any-scenario-2026-10/evidence/onesim-comparison.md` at `fc4d883`, $3.03) broke behavior-graph generation until locally patched and omitted conditional support, issue reopening, and concern content. Meanwhile, the October 2026 describe-any-scenario spike (`spikes/any-scenario-2026-10/{checks,model_scenario,midrun,run_scenario,c2_extreme,rule_writer,render_run,spend}.py` at `fc4d883`) proved the value of simulation-based checks (liveness, conservation, attempt-vs-outcome, extreme-conditions zero-stock probes) and mid-run rule writing, before those patterns were rebuilt cleanly in the live service (`scripts/attempts.py`, `scripts/concordia_residents.py`, `scripts/judge.py`, `scripts/rulings.py`).
+
+**Instead.** Keep only the live `scenario_spec.py` / `compile_spec.py` / `spec_pipeline.py` compiler modules from the spike and borrow specific patterns (interview-to-spec, checkable intermediate graphs, generate-then-repair, zero-stock extreme checks) into governed production code rather than carrying parallel spike runners or adopting external runtimes whole.

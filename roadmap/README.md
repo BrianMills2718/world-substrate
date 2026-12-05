@@ -113,7 +113,7 @@ Source: Brian's approval and activated I0/I1 goal, 2026-11-12, after documentati
 
 Ari alone receives C/8/V17; Mara receives the short report with an explicitly unspecified source; Bo sees the authorized public hold without that report. Both policy paths use declared inputs, and continuation seals bind actor-owned history. Actual condition, historical report, expressed stance, recorded assent and hold remain separate. All actors can record a position; only the required actors count toward activation. Ari's repair and revalidation clear the technical hold without supplying consent. The recording ends with zero assents and no activation. Recorded immediate reactions now appear in both state displays.
 
-Evidence: 18 fully read native calls, six exact input/output matches and four exact continuation checks; measured run cost $0.05697485. The release gate passed 1,066 tests, 2 skipped and 229 subtests. Saved-world/build replay retained 28 worlds with no errors or lost working worlds. Independent focused reviews and publication scans passed. [Acceptance entries](../docs/planning/open-attempt/acceptance-criteria.json) are built, with no invented human verdict. This does not validate real-world persuasion or every natural-language reading: Mara's compound dissent did not commit a stance, and Q36 retains that counterexample. New reports, positive assent, stance commits and activation were unchosen here, with their rule checks recorded separately. No Jev, solver/cognition framework or unrelated judge work was added.
+Evidence: 18 fully read native calls, six exact input/output matches and four exact continuation checks; measured run cost $0.05697485. The release gate passed 1,066 tests, 2 skipped and 229 subtests. Saved-world/build replay retained 28 worlds with no errors or lost working worlds. Independent focused reviews and publication scans passed. Acceptance entries (`fc4d883:docs/planning/open-attempt/acceptance-criteria.json`) are built, with no invented human verdict. This does not validate real-world persuasion or every natural-language reading: Mara's compound dissent did not commit a stance, and Q36 retains that counterexample. New reports, positive assent, stance commits and activation were unchosen here, with their rule checks recorded separately. No Jev, solver/cognition framework or unrelated judge work was added.
 
 ## Delivered whole-attempt correction (Q36)
 
@@ -154,7 +154,7 @@ substantive review and complete runtime traceability are separate claims.
 The documented design defaults preserve actor-owned choices, norms distinct from constraints, explicit
 estimate semantics, scenario-specific skill/price assumptions and first-principles adequacy before empirical
 comparison. Remaining behavioral, performance and implementation questions retain their closure evidence in
-the [ledger](../docs/planning/open-questions.json). Checks and cold-review reports bind their own revisions;
+the archived ledger (`fc4d883:docs/planning/open-questions.json`; active open items in [arc42 section 11](../docs/architecture/arc42.md#11-risks-and-technical-debt)). Checks and cold-review reports bind their own revisions;
 this paragraph does not declare universal optimality or predictive validity.
 
 The rule-source review exposed two remaining evidence risks under Q77. Budget admission reserves the remaining allowance and rejects an unreadable ledger, but this does not establish a hard aggregate cap across all downstream model calls, concurrency and late hedges ([service budget boundaries](../scripts/world_builder_service.py), [reviewed trace contract](../docs/model/trace.yaml)). Separately, `_record_response` catches log-write failures and continues the request; a successful response therefore does not guarantee a retained run record. Storage-failure durability remains unmet, and stronger spending guarantees remain unverified. Neither is closed by updating the source-review date; implementation or focused evidence must resolve them before those stronger claims are made.
@@ -199,7 +199,7 @@ A World Substrate causal claim explains why a transition occurred **inside the r
 
 ### Current showcase world — Waltzman Coordination Lab
 
-Rand Waltzman's bio-surveillance coordination scenario (*From Minds to Coordination*) is the showcase. It builds through the people-world path (`scripts/people_world.py` and the scenario-spec pipeline in `spikes/any-scenario-2026-10/`), declares laws over the counts it keeps and gets the same rules review as a world of things (#314). The hand-authored Waltzman reference world (`reference_worlds/waltzman/`) remains the regression fixture for the living-view and causal semantics. The [lineage review of 2026-11-07](../docs/audits/waltzman-lineage-review-2026-11-07.md) found the generated Waltzman world stipulates some of what the paper's mechanisms should produce; its recommendations are not adopted (Q60).
+Rand Waltzman's bio-surveillance coordination scenario (*From Minds to Coordination*) is the showcase. It builds through the people-world path (`scripts/people_world.py` and the scenario-spec pipeline in `spikes/any-scenario-2026-10/`), declares laws over the counts it keeps and gets the same rules review as a world of things (#314). The hand-authored Waltzman reference world (`reference_worlds/waltzman/`) remains the regression fixture for the living-view and causal semantics. The lineage review of 2026-11-07 (`fc4d883:docs/audits/waltzman-lineage-review-2026-11-07.md`; lesson 14 in [lessons](../docs/wiki/lessons.md)) found the generated Waltzman world stipulates some of what the paper's mechanisms should produce; its recommendations are not adopted (Q60).
 
 ### Prototype phase — complete
 
@@ -251,9 +251,9 @@ State, not narrative. Code paths are the evidence; the [arc42 building blocks](.
 - [arc42](../docs/architecture/arc42.md): goal, requirements, constraints, source dispositions, building blocks, deployment and risks.
 - [Capability specs](../docs/index.md#2-what-the-code-must-do-openspec-capability-specs): transition engine, rule authoring, mechanic installation, authoring bundle, semantic binding, information delivery, live projection, scenes, native coordination and the World Builder page.
 - [System model](../docs/model/ODD.md) with [trace.yaml](../docs/model/trace.yaml): each enforced rule, its owner and its test.
-- [Open questions](../docs/planning/open-questions.json) and the [planning package](../docs/planning/planning-package.json).
+- Open questions and risks in [arc42 section 11](../docs/architecture/arc42.md#11-risks-and-technical-debt) and [modeling choices](../docs/model/modeling-choices.md#remaining-questions) (retired planning package archived at `fc4d883:docs/planning/`).
 - [Lessons](../docs/wiki/lessons.md): read before planning a goal.
-- [Flexible simulator prior art](../docs/research/flexible-simulator-prior-art-2026-10.md), [competitive landscape](../docs/research/competitive-landscape-2026-09.md), [technology procurement](../docs/research/technology-procurement-2026-09.md).
+- [Prior art and formalisms](../docs/model/modeling-choices.md#prior-art-and-formalisms) (retired dated surveys archived at `fc4d883:docs/research/`).
 
 ## Constraints and authorities
 
@@ -379,7 +379,7 @@ Novel uncertainty: experiment. Commodity uncertainty: research, reason, select. 
 ## Evidence and review artifacts
 
 - <https://brianmills.dev/world-builder/> (live alpha), <https://brianmills.dev/world-builder/play/> (Replay Studio), <https://brianmills.dev/waltzman/> (donor fallback).
-- Declared-laws and open-attempt run evidence: every trace read is listed in the [documentation index](../docs/index.md#8-run-evidence); the latest Waltzman build is s4-waltzman-3 (`evidence/declared-laws/s4-waltzman-3/TRACE_READ.md`, in git `c625220`).
+- Declared-laws and open-attempt run evidence: retained trace reads are listed in the [documentation index](../docs/index.md#6-worlds-tools-and-retained-evidence); the latest Waltzman build is s4-waltzman-3 (`evidence/declared-laws/s4-waltzman-3/TRACE_READ.md`, in git `c625220`).
 - gpt-6-luna rules measurement (`evidence/luna-rules-2026-10-23/TRACE_READ.md`, in git `c625220`).
 - Replacement-first spikes: `spikes/replacement-2026-10/` (Concordia (`spikes/replacement-2026-10/concordia/README.md`, in git `c625220`), Mesa (`spikes/replacement-2026-10/mesa/README.md`, in git `c625220`), PDDL (`spikes/replacement-2026-10/pddl/README.md`, in git `c625220`)).
 - Waltzman reference world: `evidence/waltzman/`, `evidence/renders/waltzman-demo-v0.html`, promotion record (`evidence/waltzman/public-promotion-2026-09-09.md`, in git `c625220`).
@@ -408,7 +408,7 @@ Open pull requests: none on 2026-11-09 (`gh pr list --state open`).
 
 Answered (kept as the record): World Substrate is the one canonical project (001); observability required, exact replay not (002); meaning does not imply effects, and richer Linguistic Core roles do not move mechanics upstream (003, 2026-09-12 review); own causal reality and borrow commodity machinery (004); converge the next Waltzman release on native World Substrate (005, 2026-09-18); hold at the governed-rules layer (006, 2026-10-05); describe any scenario (007); build worlds in an agent harness (008); same-moment effects are rule semantics (009, 2026-10-26); Create simulation is the approval (2026-10-15); Concordia hosts residents; gpt-6-luna is the default model, sol only when sharing with Waltzman (2026-10-16); adopt the open-attempt plan (2026-10-25) and the declared-laws plan (2026-10-28); believability is the off-the-shelf people agents' job, no metric, tuned once everything else runs well (Q50, 2026-11-09); when a run stops is a per-world setting, "stop condition should be configurable" (Q12, 2026-11-10; built in PR #356: stop once nothing is changing after 6 quiet rounds by default, or always run every round); a world can also stop after a number of rounds or once a run has spent a dollar limit, "i should be able to stop a world based on budget or number of rounds or a natural langue stopping potin that the judge assesses once we build him" (2026-11-10; round and spending limits built, the plain-words stopping point is R11/A8 of the AI judge plan).
 
-Open: none awaiting Brian. Each question, open or answered, is in the [open questions ledger](../docs/planning/open-questions.json) with what it blocks.
+Open: none awaiting Brian. Key open items are in [arc42 section 11](../docs/architecture/arc42.md#11-risks-and-technical-debt) and [modeling choices](../docs/model/modeling-choices.md#remaining-questions) (full historical ledger at `fc4d883:docs/planning/open-questions.json`).
 
 Q16, Q17, Q60 and Q70 were settled by the agent on 2026-11-09 (technical calls, or settled by Brian's plain-version rule); the ledger records each.
 

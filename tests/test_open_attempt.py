@@ -420,23 +420,6 @@ class KnockOnEffectTests(unittest.TestCase):
         self.assertEqual(frames[0]["reactions"][1], {"rule": "breaks", "after": ["falls"]})
         self.assertIn("(after ", html)
 
-    def test_state_panel_lists_each_reaction_in_its_moment_with_its_cause(self):
-        import tempfile
-        sys.path.insert(0, str(REPO / "spikes/any-scenario-2026-10"))
-        from render_run import state_rounds
-        engine, _, _ = build_engine(GLASS_BUNDLE, GLASS_RULES)
-        _push(engine)
-        with tempfile.TemporaryDirectory() as tmp:
-            run_dir = Path(tmp)
-            (run_dir / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in engine.world.events))
-            (run_dir / "attempts.jsonl").write_text("")
-            (run_dir / "summary.json").write_text("{}")
-            rows = state_rounds(run_dir, GLASS_BUNDLE, 1)[0]["events"]
-        self.assertEqual([r["rule"] for r in rows], ["push-thing", "falls", "breaks", "spills", "crash-sound"])
-        self.assertNotIn("after", rows[0])
-        self.assertEqual([p["rule"] for p in rows[2]["after"]], ["falls"])
-        self.assertEqual([p["rule"] for p in rows[4]["after"]], ["breaks"])
-
     def test_reactions_do_not_run_each_round(self):
         engine, _, _ = build_engine(GLASS_BUNDLE, GLASS_RULES)
         engine.world.entities["glass"].components["glass"].on_desk = False

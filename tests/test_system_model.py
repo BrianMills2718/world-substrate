@@ -349,18 +349,6 @@ class SystemModelMatchesCode(unittest.TestCase):
         self.assertEqual(set(run_log["logged_paths"]), logged)
         self.assertEqual(set(run_log["summarised_paths"]), summarised)
 
-    def test_pipeline_records(self) -> None:
-        # code_names: one model row may stand for several literal names in code
-        # (causal.r0.json for the first check round and causal.r*.json for repairs).
-        rows = self.model["pipeline_records"]
-        expanded = [dict(row, code_name=code) for row in rows for code in row.get("code_names", [row["name"]])]
-        self.assertEqual(len({r["name"] for r in rows}), len(rows), "duplicate pipeline record names in the model")
-        self._compare("pipeline record", expanded, pipeline_records())
-
-    def test_attempt_record_fields(self) -> None:
-        self.assertEqual(self.model["pipeline"]["attempt_fields"], attempt_fields(),
-                         "Attempt fields in run_scenario.py differ from the model")
-
     def test_pipeline_evidence_folders(self) -> None:
         on_disk = sorted(p.name for p in (PIPELINE / "evidence").iterdir() if p.is_dir())
         self.assertEqual(sorted(e["folder"] for e in self.model["pipeline"]["evidence"]), on_disk,

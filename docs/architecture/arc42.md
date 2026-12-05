@@ -4,7 +4,7 @@ description: World Substrate architecture in arc42 form - goals, constraints, co
 
 # World Substrate architecture (arc42)
 
-This is the architecture entry point. It states what exists, what is targeted and what is missing, keeping those apart. The exact submodels (every rule, its owner and its test) are in [the system model](../model/ODD.md) and [trace.yaml](../model/trace.yaml); required behavior is in the [OpenSpec capability specs](../../openspec/specs/); current sequencing is in [the roadmap](../../roadmap/README.md); what is not yet known is in [the open questions ledger](../planning/open-questions.json).
+This is the architecture entry point. It states what exists, what is targeted and what is missing, keeping those apart. The exact submodels (every rule, its owner and its test) are in [the system model](../model/ODD.md) and [trace.yaml](../model/trace.yaml); required behavior is in the [OpenSpec capability specs](../../openspec/specs/); current sequencing is in [the roadmap](../../roadmap/README.md); modeling principles and open questions are in [modeling choices](../model/modeling-choices.md) and section 11 below.
 
 On 2026-11-09 this page took over from `docs/architecture.md`, `docs/architecture/GOAL.md` and `docs/source-dispositions.md` and carries their current facts, plus current facts from the audits, research notes and plans named in section 8. Those files were compared with this page and retired on 2026-11-09; section 8, "Provenance of retired material", lists each with its successor and the commit that restores it.
 
@@ -26,7 +26,7 @@ Where the code stands against that reason (reconciled 2026-11-12 against J0–J3
 
 World Substrate lets a person describe a bounded world in plain language, review the rules the system compiles from that description, approve them, and then run residents (scripted, human or LLM policies) through the world. Residents only express intents. Installed, reviewed mechanics alone decide what changes in the canonical world, and every change or refusal leaves an inspectable record. Per [Decision 006](../decisions/006-governed-rules-layer-scope.md), the repository owns only the governed-rules layer; agent minds, generic schedulers and planners are hosted on off-the-shelf runtimes that call into it. Today that means Concordia hosts the live residents (`scripts/concordia_residents.py`, since 2026-10-16, commit `477b209`); Mesa and a PDDL toolchain were shown to compose in the replacement-first spikes (`spikes/replacement-2026-10/`) and are not used on any live path.
 
-North star (AES extension): generative worlds with executable laws. A person describes any bounded world in plain words, approves the laws the system proposes, and watches residents live in it while every consequence traces back to an approved, installed rule.
+North star (AES extension): **generative worlds with executable laws** ("own reality, borrow minds"). A person describes any bounded world in plain words, approves the laws the system proposes, and watches residents live in it while every consequence traces back to an approved, installed rule. In the simulation landscape (`docs/research/competitive-landscape-2026-09.md`, retired at `fc4d883`), this sits on the axis of generatively authored worlds with installed environment authority — distinct from learned world models (Dreamer, Genie, JEPA), fixed-menu platforms (OASIS, AgentSociety), and LLM-adjudicated game masters (default Concordia), while borrowing PDDL/GDL/Inform 7 rule-language precedents, Pearl's structural causal semantics, and machine-authored rule lineages (Theory-Based RL, DreamCoder, Voyager).
 
 ### Requirements Overview
 
@@ -84,7 +84,7 @@ Disproof: a described scenario that can only run after hand-written Python mecha
 
 Thesis (AES extension): consequences must come from reviewed, installed mechanics with explicit local authority, and the canonical state they write is the single place material world truth lives: views, cognition and analysis read it but never become alternate truth. This provides attributable consequences within the declared model; it does not establish scientific fidelity. For documentation ownership, [AES-CTX-004](https://github.com/BrianMills2718/agentic-engineering-system-canonical/blob/a70eb0233376fc06f99a2124a43f1e36a8dc2871/docs/architecture/SYSTEM_BOUNDARY.md#aes-ctx-004--truth-lives-where-it-is-edited) requires artifact-local contracts and derived indexes; that is a documentation rule, distinct from canonical simulated-world state.
 
-Thesis disproof (AES extension): a reviewed, approved world still produces consequences the person cannot trace to an installed rule, or keeping consequences in reviewed mechanics makes describing a new scenario so slow that a direct LLM narration (for example YuLan-OneSim or Concordia's game master) gives users equally trustworthy worlds at a fraction of the effort, as measured in `spikes/any-scenario-2026-10/evidence/onesim-comparison.md`.
+Thesis disproof (AES extension): a reviewed, approved world still produces consequences the person cannot trace to an installed rule, or keeping consequences in reviewed mechanics makes describing a new scenario so slow that a direct LLM narration (for example YuLan-OneSim or Concordia's game master) gives users equally trustworthy worlds at a fraction of the effort, as measured in the OneSim comparison (`spikes/any-scenario-2026-10/evidence/onesim-comparison.md`, retired at `fc4d883`; lesson 16 in [lessons](../wiki/lessons.md)).
 
 Lineage (AES extension): original canonical general world-substrate initiative, established by [Decision 001](../decisions/001-project-scope.md). Castaway is the first reference world and implementation donor; Cybernetic Influence V3 is a related product and selective donor, not a wholesale predecessor replaced by this repository.
 
@@ -137,7 +137,7 @@ World Builder API (Worker world-builder-api -> container on the personal VPS, im
 World Substrate engine (src/world_substrate) --> run log, budget ledger, saved worlds and share links on the VPS
 ```
 
-Upstream semantic input is the pinned Linguistic Core extraction; review pages for planning packages are served from `hive.brianmills.dev/plans/world-substrate/main/proposals/`. The promoted stakeholder demo at `https://brianmills.dev/waltzman/` runs through the Cybernetic V3 donor path on the same VPS (moved 2026-09-16), `https://brianmills.dev/waltzman/world-substrate` serves the native composed Coordination Hall, and `https://brianmills.dev/world-substrate-visualization/` serves an earlier native event replay as historical visual evidence. Neither historical replay is the created-world library.
+Upstream semantic input is the pinned Linguistic Core extraction. The promoted stakeholder demo at `https://brianmills.dev/waltzman/` runs through the Cybernetic V3 donor path on the same VPS (moved 2026-09-16), `https://brianmills.dev/waltzman/world-substrate` serves the native composed Coordination Hall, and `https://brianmills.dev/world-substrate-visualization/` serves an earlier native event replay as historical visual evidence. Neither historical replay is the created-world library.
 
 ### Source dispositions
 
@@ -173,7 +173,7 @@ Source findings that still hold:
 - Collective Competence supplies the anti-double-counting rule: a measured outcome or macro-pattern must not be inserted back as another mechanism.
 - Data Contracts supports explicit composition and observability surfaces, not code adoption.
 
-Cautions: donor revisions identify the inspected evidence, and later donor changes do not silently change World Substrate doctrine; local paths are conveniences while revisions and hashes identify content; Castaway's `world-systems` branch is a linked worktree of `castaway-world`, pushed to `github.com/BrianMills2718/castaway-world`; worktree changes outside a pinned donor revision are excluded from the inspected evidence; a compiler can audit declared dependencies only and cannot prove that a mechanic author named every consequential dependency. The donor lineage reasoning is in the [Cybernetic Influence lineage review](../research/cybernetic-influence-lineage-review.md) and the [November 7 Waltzman lineage review](../audits/waltzman-lineage-review-2026-11-07.md).
+Cautions: donor revisions identify the inspected evidence, and later donor changes do not silently change World Substrate doctrine; local paths are conveniences while revisions and hashes identify content; Castaway's `world-systems` branch is a linked worktree of `castaway-world`, pushed to `github.com/BrianMills2718/castaway-world`; worktree changes outside a pinned donor revision are excluded from the inspected evidence; a compiler can audit declared dependencies only and cannot prove that a mechanic author named every consequential dependency. The detailed donor lineage reviews (`docs/research/cybernetic-influence-lineage-review.md` and `docs/audits/waltzman-lineage-review-2026-11-07.md`, retired at `fc4d883`) are summarized here and in [lessons](../wiki/lessons.md#14-do-not-stipulate-social-outcomes-the-simulator-is-meant-to-test).
 
 ### External analytical-model imports
 
@@ -209,7 +209,7 @@ one Engine commit or refusal
 - **Everything else is a projection.** Views, residents' memories and analyses read canonical state and events and never write back ([live projection](../../openspec/specs/live-projection/spec.md), [living scene](../../openspec/specs/living-scene/spec.md)).
 - **Borrow minds and loops.** The replacement-first gate (recorded 2026-10-05) found that Concordia, Mesa and a PDDL toolchain each compose with the governed-rules layer and none replaces it; the details are in the roadmap's "Replacement-first gate disposition".
 
-What is actually integrated, against what Decision 004 selected in 2026-09: Concordia hosts live residents; deck.gl 9.4.0 is loaded only by the Waltzman reference client (`scripts/render_waltzman_demo.py`); the World Builder draws its network with the vendored graph viewer (`scripts/vendor/`). Pydantic AI, SimPy, Cytoscape.js, PettingZoo and Mesa are not used anywhere in `src/` or `scripts/`; they remain selections, and Decision 006 now routes resident loops and scheduling to Concordia or Mesa when a world needs them.
+What is actually integrated, against what Decision 004 selected in 2026-09: Concordia hosts live residents; deck.gl 9.4.0 is loaded only by the Waltzman reference client (`scripts/render_waltzman_demo.py`); the World Builder draws its network with the vendored graph viewer (`scripts/vendor/`). Pydantic AI, SimPy, Cytoscape.js, PettingZoo and Mesa are not used anywhere in `src/` or `scripts/`; they remain selections, and Decision 006 now routes resident loops and scheduling to Concordia or Mesa when a world needs them. A fast typed decision layer such as Jev composed with a general reasoning model remains a deferred provider pattern behind `CognitionAdapter` (`docs/research/technology-procurement-2026-09.md`, retired at `fc4d883`), not an engine subsystem.
 
 ## 5. Building block view
 
@@ -227,7 +227,7 @@ The diagram source is [model.c4](model.c4) (LikeC4); its arrows follow each modu
 | Information | `src/world_substrate/information.py` | represented information, delivery and per-observer visibility | [information-delivery](../../openspec/specs/information-delivery/spec.md) |
 | Projection and scenes | `src/world_substrate/projection.py`, `living_scene.py`, `living_scene_layout.py` | snapshot plus event deltas; logical scene frames | [live-projection](../../openspec/specs/live-projection/spec.md), [living-scene](../../openspec/specs/living-scene/spec.md) |
 | Policies | `src/world_substrate/policy.py` | scripted and LLM selection among Engine-minted action ids | transition-engine |
-| World Builder service | `scripts/world_builder_service.py`, `world_builder_runs.py`, `world_dialogue.py` | same-origin HTTP API: generate, approve, run, jobs, budget ledger, run log, share links | [world-builder-page](../../openspec/specs/world-builder-page/spec.md) |
+| World Builder service | `scripts/world_builder_service.py`, `world_builder_runs.py`, `world_dialogue.py`, `run_readout.py`, `run_story.py` | same-origin HTTP API: generate, approve, run, jobs, budget ledger, run log, share links, readouts, cached Simple-view round stories (`POST /story`, `catalog_stories`) | [world-builder-page](../../openspec/specs/world-builder-page/spec.md) |
 | World catalog | `scripts/world_catalog.py` | private SQLite world definitions, logical runs, complete end-round checkpoints and parent-linked branches; durable write before owner success; old incomplete recordings remain replay-only | [world-catalog](../../openspec/specs/world-catalog/spec.md) |
 | Generated-world scene bridge | `scripts/world_scene_bridge.py` | map original generated input and retained events into the existing composed Living Scene; canonical place membership, illustrative screen geometry, parent-driven event selection | living-scene, scene-replay |
 | World Builder page | `scripts/world_builder_home.html`, `world_builder_app.js`, `world_builder_core.js`, `render_world_builder.py` | natural-language creation, private world library, spatial studio, live play, replay and saved-round branching | world-builder-page |
@@ -399,6 +399,23 @@ On 2026-11-09 the documents below were compared with their successors and retire
 | `docs/plans/waltzman_scenario_run` | plan machinery | `docs/model/ODD.md` | `b1d506f` |
 | `docs/plans/waltzman-tasks-slice2.goal.md` | finished goal (E1-E5 done); check meanings folded into ODD 11.4 | `docs/model/ODD.md` | `6a8e37e` |
 
+#### 2026-12-05 3-pillar consolidation (restore from `fc4d883`)
+
+On 2026-12-05 a repository-wide 3-pillar consolidation retired redundant/dated docs, legacy multi-ledger planning packages and static review pages, dead spike scripts and raw run dumps, unused evidence artifacts, broken one-off probe scripts, and stale spike-pinning tests. Restore any file with `git show fc4d883:<path>`.
+
+| Retired surface | Count / scope | Why retired & where valuable facts/lessons live | Recovery commit |
+| --- | --- | --- | --- |
+| `proposals/` (all) & `tools/planning/` (all) | 35 static HTML/JS review pages + 8 generator scripts | Multi-ledger Company Planning review pages superseded by current-state Markdown specs/plans/arc42 (anti-sprawl policy, Brian 2026-12-02) | `fc4d883` |
+| `docs/planning/` (all) & `docs/plans/` legacy JSON/JSONL/goal files | 36 planning-package files + 18 JSON/JSONL receipts/path-decisions + 2 `.goal.md` launchers | Multi-ledger planning machinery retired; the 4 active plan docs (`ai_judge.md`, `declared_laws.md`, `estimate_rules.md`, `open_attempt.md`) and deployed `attempt-from-belief/index.html` remain | `fc4d883` |
+| `docs/plans/simple-run-story.md`, `unified-world-ux-spec.md`, `docs/goals/unified-world-ux.md`, `docs/VISUAL_FEEDBACK.md`, `.impeccable/critique/` | 5 finished UI plans/goals/critiques | Shipped rules live in `openspec/specs/world-builder-page/spec.md`, `PRODUCT.md`, `DESIGN.md`, and `docs/wiki/lessons.md` (lesson 15) | `fc4d883` |
+| `docs/audits/` (all 9), `docs/experiments/repair-bay-review-blind-v0.md`, `docs/catalog.md` | 11 historical audit/experiment/catalog docs | M3–M7b, Kitchen, and Warehouse Rush lessons already in `docs/wiki/lessons.md` (lessons 8–13); Waltzman lineage review folded into lesson 14; `docs/index.md` links all remaining docs directly | `fc4d883` |
+| `docs/research/` (all 10 `.md` + 6 copyrighted UI images) | 16 dated research snapshots & screenshots | Core prior-art formalisms folded into `docs/model/modeling-choices.md`; competitive/procurement positioning folded into `arc42.md` sections 1, 3, 4; UI survey/comparison folded into `DESIGN.md` and lesson 15 | `fc4d883` |
+| `docs/model/{DOMAIN.md,domain.graph.json,open-questions.graph.json,semantic-spectrum.json}` | 4 `tools/planning/` generated artifacts | Generated only for retired `proposals/` pages; live checked system/metamodel artifacts (`ODD.md`, `METAMODEL.md`, `VIEW_COVERAGE.md`, `modeling-choices.md`, `system-map.md`, `trace.yaml`, `world_substrate_model.toml`) stay | `fc4d883` |
+| `spikes/any-scenario-2026-10/` dead scripts & raw evidence dumps | 8 dead spike `.py` scripts (`c2_extreme`, `checks`, `midrun`, `model_scenario`, `render_run`, `rule_writer`, `run_scenario`, `spend`) + 124 raw evidence dumps (`hospital/`, `truck/`, `linked/`, `waltzman/`, `scenario-spec/`, `onesim-comparison.md`, non-deployed `waltzman-spec/` dumps) | Live people-world modules (`compile_spec.py`, `scenario_spec.py`, `spec_pipeline.py`) and 4 Cloudflare-deployed static replay files (`waltzman-spec/run2/run/{frames.html,frame-*.png}`) stay; compact fixtures moved to `tests/fixtures/scenario_spec/`; spike lessons & OneSim verdict folded into `docs/wiki/lessons.md` (lesson 16) | `fc4d883` |
+| `evidence/open-attempt/q23/after-fix/` unused trial dumps | 8 unused `.log`/`.py`/`.txt`/intermediate `.json` files | Only `bundle.json` and `rules3.json` are read by `tests/test_open_attempt.py` | `fc4d883` |
+| Dead one-off scripts & prototypes | `scripts/{render_belief_vs_truth,run_give_exchange_probe,run_jev_estimator_probe,run_overheat_assay_probe,run_spill_assay_probe}.py`, `prototypes/living-world-overlay-v0.html`, `viewer/smallville/replay-college.json` | 3 probe scripts failed `--check` against already-retired `evidence/m2..m4` files (behavior covered directly by `tests/test_give_exchange.py`, `test_overheat_assay.py`, `test_spill.py`); `render_belief_vs_truth` & Jev probe had 0 prod callers; prototype & college export superseded by live room-map viewer | `fc4d883` |
+| Stale spike/probe experiment tests | `tests/{test_any_scenario_poc,test_waltzman_scenario_run,test_scenario_replay_view,test_jev_estimator_probe}.py` + stale spike-dump assertion classes in `test_linked_process_participants.py`, `test_scenario_spec.py`, `test_open_attempt.py` | Zero `@pytest.mark.req` tests removed (all 440 `@pytest.mark.req` markers preserved); only tests pinning retired October 2026 spike evidence dumps or retired probes were removed | `fc4d883` |
+
 ## 9. Architecture decisions
 
 | Decision | Date | What it settles |
@@ -428,7 +445,7 @@ Decision 006’s historical "wrong when" names a `CognitionAdapter` path that do
 
 ## 11. Risks and technical debt
 
-Each item has an entry in [the open questions ledger](../planning/open-questions.json) with the decision it blocks and what would settle it.
+Each open item is tracked below and in [modeling choices](../model/modeling-choices.md#remaining-questions) (historical JSON ledger preserved at `fc4d883:docs/planning/open-questions.json`):
 
 - Blockers do not name the earlier change behind a refusal, so a long causal chain is not explained to the person or to any AI judge (section 1).
 - The live path imports code from `spikes/any-scenario-2026-10/`, so spike code is production code.

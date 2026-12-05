@@ -23,9 +23,9 @@ from world_substrate.action_authoring import ActionDeclarationError, CausalModel
 from world_substrate.engine import ScopeViolation  # noqa: E402
 from world_substrate.mechanisms.time import ClockAdvanceProcess  # noqa: E402
 
-TRUCK = REPO / "spikes/any-scenario-2026-10/evidence/truck"
-BUNDLE = json.loads((TRUCK / "bundle.json").read_text())
-BASE = json.loads((TRUCK / "causal.json").read_text())
+TRUCK = json.loads((REPO / "tests/fixtures/scenario_spec/truck_world.json").read_text())
+BUNDLE = TRUCK["bundle"]
+BASE = deepcopy(TRUCK["causal_model"])
 BASE.pop("review", None)
 
 DRIVE_LINKED = {
@@ -122,138 +122,6 @@ class EngineTests(unittest.TestCase):  # L2
         with self.assertRaises(ScopeViolation):
             engine.advance(1)
         self.assertEqual(json.dumps(engine.world.material_dict(), sort_keys=True), before)
-
-
-LINKED_TRUCK = REPO / "spikes/any-scenario-2026-10/evidence/linked/truck"
-
-
-class GeneratedTruckTests(unittest.TestCase):  # L4, from the recorded generated-world run
-    def test_generated_world_declares_a_linked_driving_process(self):
-        causal = json.loads((LINKED_TRUCK / "causal.json").read_text())
-        linked = [p for p in causal["processes"] if p.get("participants")]
-        movers = [p for p in linked if {e["participant"] for e in p["effects"] if e["path"].endswith("route_position")} >= {"it", "vehicle"}]
-        self.assertTrue(movers, "a generated process moves both its entity and the linked vehicle")
-
-    def test_every_drive_event_moves_driver_and_vehicle_together(self):
-        import gzip
-        with gzip.open(LINKED_TRUCK / "run/events.jsonl.gz", "rt") as fh:
-            events = [json.loads(line) for line in fh if line.strip()]
-        drives = [e for e in events if e["rule_id"] == "advance-started-driving-interval"]
-        self.assertGreaterEqual(len(drives), 10)
-        for e in drives:
-            after = {c["path"]: c["after"] for c in e["changes"]}
-            self.assertEqual(after["entities.delivery-driver.components.driver.route_position"],
-                             after["entities.delivery-vehicle.components.vehicle.route_position"], e["event_id"])
-        summary = json.loads((LINKED_TRUCK / "run/summary.json").read_text())
-        self.assertEqual(summary["ended"], "terminal")
-
-
-class CoLocatedCheckTests(unittest.TestCase):
-    def test_co_located_link_is_flagged_when_every_entity_shares_one_location(self):
-        sys.path.insert(0, str(REPO / "spikes/any-scenario-2026-10"))
-        from checks import co_located_findings
-        causal = json.loads((LINKED_TRUCK / "causal.json").read_text())
-        bundle = json.loads((LINKED_TRUCK / "bundle.json").read_text())
-        found = co_located_findings(bundle, causal)
-        self.assertTrue(found and all(not f["blocking"] for f in found))
-        other = deepcopy(bundle)
-        other["entities"][0]["location"] = "elsewhere"
-        self.assertEqual(co_located_findings(other, causal), [])
-
-
-LINKED_HOSPITAL = REPO / "spikes/any-scenario-2026-10/evidence/linked/hospital"
-
-
-class GeneratedHospitalTests(unittest.TestCase):  # L5, from the recorded generated-world run
-    def test_generated_model_omitted_death_and_both_detectors_flagged_it(self):
-        causal = json.loads((LINKED_HOSPITAL / "generated/causal.json").read_text())
-        self.assertFalse([p for p in causal["processes"] if "death" in p["process_id"]])
-        found = json.loads((LINKED_HOSPITAL / "generated/death_findings.json").read_text())["findings"]
-        self.assertTrue({f["check"] for f in found} >= {"structure", "extreme_conditions"})
-
-    def test_repair_problem_came_verbatim_from_the_findings(self):
-        model = json.loads((LINKED_HOSPITAL / "repaired/model.json").read_text())
-        self.assertEqual(model["targeted_repair"]["problem_source"], "death_findings.json (verbatim)")
-
-    def test_one_death_event_changes_patients_beds_and_ventilator(self):
-        import gzip
-        with gzip.open(LINKED_HOSPITAL / "run/events.jsonl.gz", "rt") as fh:
-            events = [json.loads(line) for line in fh if line.strip()]
-        deaths = [e for e in events if e["rule_id"] == "record-death-during-ventilation"]
-        self.assertTrue(deaths)
-        changes = {c["path"]: (c["before"], c["after"]) for c in deaths[0]["changes"]}
-        down = lambda p: changes[p][1] == changes[p][0] - 1
-        self.assertTrue(down("entities.flu-patients.components.flu_patients.hospitalized_patients"))
-        self.assertTrue(down("entities.hospital.components.hospital_state.occupied_beds"))
-        self.assertTrue(down("entities.hospital.components.hospital_state.ventilators_in_use"))
-        self.assertEqual(deaths[0]["status"], "accepted")
-
-
-PIPELINE_HOSPITAL = REPO / "spikes/any-scenario-2026-10/evidence/linked/hospital-pipeline"
-
-
-class PipelineHospitalTests(unittest.TestCase):
-    """The hospital pipeline alone (run hospital-20261007T233245, --max-repairs 3): a negative result.
-
-    The automatic loop added a death process, but without links, so it cannot lower beds or free a ventilator,
-    and the 'ventilators_in_use falls by Patient death' finding was still blocking at the end.
-    """
-
-    def test_automatic_repair_added_a_death_process_without_links(self):
-        model = json.loads((PIPELINE_HOSPITAL / "model.json").read_text())
-        kept = [r for r in model["repairs"] if r.get("kept")]
-        self.assertEqual([r["trace"] for r in kept], ["any-scenario-hospital-repair1-20261007T233245"])
-        causal = json.loads((PIPELINE_HOSPITAL / "causal.json").read_text())
-        death = next(p for p in causal["processes"] if p["process_id"] == "progress-unventilated-waiting-patients")
-        self.assertFalse(death.get("participants"))
-        self.assertEqual({e["participant"] for e in death["effects"]}, {"it"})
-        self.assertIn("components.patient_group.dead", {e["path"] for e in death["effects"]})
-
-    def test_no_process_frees_a_ventilator_on_death_and_the_finding_remains(self):
-        causal = json.loads((PIPELINE_HOSPITAL / "causal.json").read_text())
-        paths = {e["path"] for p in causal["processes"] for e in p["effects"] if e["op"] == "subtract"}
-        self.assertFalse({p for p in paths if "in_use" in p or "occupied" in p})
-        checks = json.loads((PIPELINE_HOSPITAL / "checks.json").read_text())
-        self.assertIn("the conceptual model says 'ventilators_in_use' falls by 'Patient death', but no rule implements "
-                      "that outflow.", {f["finding"] for f in checks["findings"] if f["blocking"]})
-
-
-ATTEMPT4 = REPO / "spikes/any-scenario-2026-10/evidence/linked/hospital-pipeline-attempts/attempt4"
-
-
-class PipelineHospitalAttempt4Tests(unittest.TestCase):
-    """Attempt 4 (repairs resumed on hospital-20261008T005218, trace stamp 20261008T120150): the automatic loop
-    wrote a linked death rule, but the generated world as a whole never reaches it."""
-
-    def _death(self):
-        causal = json.loads((ATTEMPT4 / "causal.r2.json").read_text())
-        return causal, next(p for p in causal["processes"] if p["process_id"] == "fatal-critical-flu-outcome")
-
-    def test_repair_wrote_a_death_rule_linked_to_the_hospital(self):
-        causal, death = self._death()
-        self.assertEqual(death["participants"]["hospital"]["link"], "owner_of_it")
-        effects = {(e["participant"], e["path"].split(".")[-1], e["op"]) for e in death["effects"]}
-        self.assertTrue({("hospital", "occupied_beds", "subtract"), ("hospital", "ventilators_in_use", "subtract"),
-                         ("it", "number_of_patients", "set")} <= effects)
-        first = json.loads((ATTEMPT4 / "causal.r1.json").read_text())
-        self.assertIn("fatal-critical-flu-outcome", [p["process_id"] for p in first["processes"]])
-
-    def test_generated_world_has_no_patients_and_no_arrival_rule(self):
-        causal, _ = self._death()
-        bundle = json.loads((ATTEMPT4 / "bundle.json").read_text())
-        flu = next(e for e in bundle["entities"] if e["id"] == "flu-patients")
-        self.assertEqual(flu["components"]["patient_group"]["number_of_patients"], 0)
-        self.assertNotIn("recurring-flu-demand", [p["process_id"] for p in causal["processes"]])
-
-    def test_from_a_set_start_one_event_lowers_patients_and_beds(self):
-        with open(ATTEMPT4 / "engine_only_start_set_events.jsonl") as fh:
-            events = [json.loads(line) for line in fh if line.strip()]
-        deaths = [e for e in events if e["rule_id"] == "fatal-critical-flu-outcome"]
-        self.assertEqual(len(deaths), 1)
-        changes = {c["path"]: (c["before"], c["after"]) for c in deaths[0]["changes"]}
-        self.assertEqual(changes["entities.flu-patients.components.patient_group.number_of_patients"], (5, 0))
-        self.assertEqual(changes["entities.hospital.components.hospital_capacity.occupied_beds"], (5, 0))
-        self.assertEqual(deaths[0]["status"], "accepted")
 
 
 PENCIL_TRY5 = json.loads((REPO / "tests/fixtures/pencil-s3p3-try5.json").read_text())

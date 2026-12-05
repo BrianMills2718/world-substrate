@@ -59,7 +59,7 @@ See [reference_worlds/README.md](reference_worlds/README.md).
 
 ## Important current limitations
 
-Tracked with sources in the [open questions ledger](docs/planning/open-questions.json) and [arc42 section 11](docs/architecture/arc42.md#11-risks-and-technical-debt):
+Tracked in [arc42 section 11](docs/architecture/arc42.md#11-risks-and-technical-debt) and [modeling choices](docs/model/modeling-choices.md#remaining-questions):
 
 - Declared read scopes are recorded, not enforced, and write-scope placeholders are bound to participants rather than one action role.
 - The mechanic profile id does not include a compiler version; the 256-move discovery cap truncates silently; a mechanic that raises is rolled back and re-raised rather than recorded as a refusal.
@@ -95,9 +95,6 @@ python scripts/run_first_fill_probe.py --check
 python scripts/run_transfer_probe.py --check
 python scripts/replay_transfer_evidence.py --check
 python scripts/run_freshwater_probe.py --check
-python scripts/run_give_exchange_probe.py --check
-python scripts/run_overheat_assay_probe.py --check
-python scripts/run_spill_assay_probe.py --check
 ```
 
 Use `python scripts/check_project.py --with-donors` when the locally pinned donor revisions are available. Every run reported as evidence needs `run-log.jsonl` and a `TRACE_READ.md` (`scripts/check_trace_reads.py`); before any paid live run, follow the free-replay rules in [tests/AGENTS.md](tests/AGENTS.md).

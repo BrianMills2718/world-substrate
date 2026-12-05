@@ -19,7 +19,7 @@ The substrate, replay pipeline, visual authoring surface, constrained causal-mec
 
 The product also has two plausible faces: a rigorous world-modeling/simulation platform and a Generative-Agents-style world builder. The approved direction is to expose the latter as the product experience while preserving the former as the engine underneath.
 
-Follow-on [competitive-landscape research](../research/competitive-landscape-2026-09.md) supports this layer split: Concordia/AgentSociety/OASIS/SOTOPIA are stronger neighbors for cognition, social simulation, scale, or evaluation, while PettingZoo/Melting Pot demonstrate the value of environment-governed transitions. World Substrate should differentiate on generative causal authoring, bounded authority, and provenance rather than rebuilding those neighboring stacks.
+Follow-on competitive-landscape research (`docs/research/competitive-landscape-2026-09.md`, retired at `fc4d883`; positioning folded into [arc42](../architecture/arc42.md#what-the-system-is-for)) supports this layer split: Concordia/AgentSociety/OASIS/SOTOPIA are stronger neighbors for cognition, social simulation, scale, or evaluation, while PettingZoo/Melting Pot demonstrate the value of environment-governed transitions. World Substrate should differentiate on generative causal authoring, bounded authority, and provenance rather than rebuilding those neighboring stacks.
 
 ## Decision
 
@@ -35,7 +35,7 @@ The following remain project-owned because they define the product's causal trus
 - causal event/trace semantics; and
 - declarative scene semantics that map world truth to presentation.
 
-Commodity capabilities should be selected from current external evidence and integrated behind replaceable boundaries rather than reimplemented. The 2026-09-08 procurement review in [technology procurement](../research/technology-procurement-2026-09.md) selects these defaults:
+Commodity capabilities should be selected from current external evidence and integrated behind replaceable boundaries rather than reimplemented. The 2026-09-08 procurement review (`docs/research/technology-procurement-2026-09.md`, retired at `fc4d883`; integration status in [arc42 section 4](../architecture/arc42.md#4-solution-strategy)) selects these defaults:
 
 - **deck.gl 9.4.x** as the default living-world projector, using `OrthographicView` for schematic/non-geographic worlds and MapLibre integration when real geography is required;
 - **Pydantic AI 2.41.x** as the default resident-cognition harness behind a thin `CognitionAdapter`; LangGraph and Concordia remain alternatives, not required comparison arms;

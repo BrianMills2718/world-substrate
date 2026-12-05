@@ -62,13 +62,13 @@ world needs them.
 | Stage, active slice and exact next action | [Roadmap](../../roadmap/README.md) |
 | What would have made earlier work faster (read before planning) | [Lessons](lessons.md) |
 | The system as a checked model | [ODD](../model/ODD.md), [trace.yaml](../model/trace.yaml), [view coverage](../model/VIEW_COVERAGE.md) |
-| What a world is made of, built versus theory | [Domain model](../model/DOMAIN.md), [metamodel](../model/METAMODEL.md) |
-| What the project does not yet know | [Open questions](../planning/open-questions.json), [planning package](../planning/planning-package.json) |
+| What a world is made of, built versus theory | [Metamodel](../model/METAMODEL.md), [system map](../model/system-map.md) |
+| What the project does not yet know | [arc42 section 11](../architecture/arc42.md#11-risks-and-technical-debt), [modeling choices](../model/modeling-choices.md#remaining-questions) |
 | Open attempts, knock-on effects, skill rolls | [Open-attempt plan](../plans/open_attempt.md): S1 and S2 built, S3 not built |
 | An AI judge for what no rule covers; chains of any length | [AI judge plan](../plans/ai_judge.md): J0 built 2026-11-10 (no knock-on cap, blocked steps shown); J1 built 2026-11-10 (consequence report: pass 1 recorded on every unmatched attempt, pass 2 test-runs a proposed rule on a copy); J2 built 2026-11-10 (the judge, Concordia's `EventResolution`, proposes a rule, reads the test run, then confirms, revises once or withdraws; recorded); J3 built 2026-11-10 (a confirmed ruling becomes a rule, installed at once or held until the owner presses Approve; a ruling the rules language cannot express is a language gap); Q96 exchange consent before J5; J4 exploration only |
 | Worlds declare their own laws | [Declared-laws plan](../plans/declared_laws.md): S1 to S3 built, S4 under way, S5 follows the plain-version comparison (Q60) |
-| Waltzman lineage against the general simulator vision | [Lineage review, 2026-11-07](../audits/waltzman-lineage-review-2026-11-07.md) (recommendations not adopted) |
-| Prior art for attempts, affordances, knock-on effects | [Flexible simulator prior art](../research/flexible-simulator-prior-art-2026-10.md) |
+| Typed estimate rules (draft) | [Estimate rules plan](../plans/estimate_rules.md): planning approved; nothing built |
+| Prior art for attempts, affordances, knock-on effects | [Prior art and formalisms](../model/modeling-choices.md#prior-art-and-formalisms) |
 
 ## Concepts and terminology
 
@@ -110,7 +110,7 @@ Donor repositories and their roles are in [arc42 section 3](../architecture/arc4
 runtime dependencies.
 
 Every run reported as evidence is a folder with `run-log.jsonl` and a `TRACE_READ.md`, enforced by
-`scripts/check_trace_reads.py`; the [documentation index](../index.md#8-run-evidence) lists all of them.
+`scripts/check_trace_reads.py`; the [documentation index](../index.md#6-worlds-tools-and-retained-evidence) lists the retained runs.
 The evidence most often needed:
 
 - the declared-laws builds, S1 to S4, including the Waltzman rebuild of 2026-11-04
@@ -162,8 +162,7 @@ truth; summaries and replays are orientation only.
 
 ## Needs resolution
 
-The [open questions ledger](../planning/open-questions.json) holds each item with what it blocks, what
-would settle it, its owner and sources. The ones that shape the next work:
+Open items are tracked in [arc42 section 11](../architecture/arc42.md#11-risks-and-technical-debt) and [modeling choices](../model/modeling-choices.md#remaining-questions) (historical JSON ledger preserved at `fc4d883:docs/planning/open-questions.json`). The ones that shape the next work:
 
 1. **Q60 (agent, settled 2026-11-09 by Brian's plain-version rule):** compare today's generated people-world
    rules with one model given the whole scenario, before S5's paid builds or more people-world repair.
@@ -214,8 +213,7 @@ state.
 - <https://brianmills.dev/world-builder/build/>: the advanced form editor.
 - <https://brianmills.dev/waltzman/>: the donor-backed Waltzman demo, kept as fallback.
 - <https://brianmills.dev/world-substrate-visualization/>: an earlier native event replay, retained as historical visual evidence.
-- Review pages for the planning packages: `hive.brianmills.dev/plans/world-substrate/main/proposals/{planning-package,open-attempt,declared-laws,ai-judge,estimate-rules}/review-page/`.
-- `evidence/renders/waltzman-demo-v0.html`, `evidence/renders/kitchen-spatial-replay-v1.html` and
+- `evidence/renders/kitchen-spatial-replay-v1.html` and
   `evidence/renders/greenhouse-zero-review-v0.html`: retained reference replays.
 
 ## Roadmap

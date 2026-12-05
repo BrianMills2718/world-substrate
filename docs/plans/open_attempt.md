@@ -96,7 +96,7 @@ Verdict: compliant, 2 pending
 
 This is the open-attempt plan’s own package. The repository package (`docs/planning/planning-package.json`, repo-wide page `proposals/planning-package/review-page/`) now uses this active plan and its I0/I1 acceptance entries. The packages share models, checks and the question ledger, and retain their own review records. Neither a repository-package nor a plan-package pass certifies production outcomes.
 
-Review page: [proposals/open-attempt/review-page/](../../proposals/open-attempt/review-page/index.html), live at
+Historical review page (`proposals/open-attempt/review-page/index.html`, retired at `fc4d883`), live at
 <https://hive.brianmills.dev/plans/world-substrate/main/proposals/open-attempt/review-page/>.
 
 ## Actor and result
@@ -144,7 +144,7 @@ Before S1 a World Builder resident was handed a list of moves the rules already 
 choice. S1 replaced that with an own-words `attempt` (built; see the slice table). Brian, 2026-10-24: a
 person should be able to "attempt to walk through a wall but these should not be successful", and
 someone who "dont know how" to fly a helicopter "should probably crash it". The survey
-([flexible-simulator-prior-art-2026-10.md](../research/flexible-simulator-prior-art-2026-10.md),
+([modeling-choices.md](../model/modeling-choices.md#prior-art-and-formalisms), retired full survey `fc4d883:docs/research/flexible-simulator-prior-art-2026-10.md`,
 Brian's "yes" on 2026-10-25 to this design) found three pieces missing from World Substrate and
 named the established method to copy for each. This plan designs those three, in the order they
 depend on each other.
@@ -421,7 +421,7 @@ cross-project capability is added; the interpreter's first and only consumer is 
 
 ## Prior art and ownership
 
-Disposition per piece, from [flexible-simulator-prior-art-2026-10.md](../research/flexible-simulator-prior-art-2026-10.md): open attempt **extends** the existing unsupported-action path and `Engine.submit` (copying Inform 7 "try" and Voyager-style attempts); knock-on effects **extend** `DeclaredProcess` (copying C+/Event Calculus ramification); skill rolls **extend** `DeclaredActionMechanic` (copying Blades in the Dark and GURPS defaults). Owner: World Substrate's rules layer (Decision 006). Parallel-implementation check: no second command path, engine or scheduler; every attempt still enters through `Engine.submit`, and `grep -n "def submit" src/world_substrate/engine.py` stays one hit.
+Disposition per piece, from [modeling-choices.md](../model/modeling-choices.md#prior-art-and-formalisms): open attempt **extends** the existing unsupported-action path and `Engine.submit` (copying Inform 7 "try" and Voyager-style attempts); knock-on effects **extend** `DeclaredProcess` (copying C+/Event Calculus ramification); skill rolls **extend** `DeclaredActionMechanic` (copying Blades in the Dark and GURPS defaults). Owner: World Substrate's rules layer (Decision 006). Parallel-implementation check: no second command path, engine or scheduler; every attempt still enters through `Engine.submit`, and `grep -n "def submit" src/world_substrate/engine.py` stays one hit.
 
 ## LLM call boundary
 
@@ -495,7 +495,7 @@ pull request, and checked on a free replay of a saved world before any paid run.
 
 ## Activation facts
 
-Recorded in [activation-facts.json](open_attempt/activation-facts.json): shared mechanism yes (engine and generator are shared by every world), no empirical comparison, LLM central yes, spend yes (owner allowance). Route: [path-decision.json](open_attempt/path-decision.json), durable_solo. The plan copies established methods (Inform 7, Event Calculus, Blades in the Dark,
+Recorded in `open_attempt/activation-facts.json` (retired at `fc4d883`): shared mechanism yes (engine and generator are shared by every world), no empirical comparison, LLM central yes, spend yes (owner allowance). Route: `open_attempt/path-decision.json` (retired at `fc4d883`), durable_solo. The plan copies established methods (Inform 7, Event Calculus, Blades in the Dark,
 GURPS) but claims conformance to none of them, so `claims_external_standard` is false.
 
 ## Durable documents
@@ -526,7 +526,7 @@ Source: Brian's November 12 pre-implementation documentation goal; slice decompo
 | I0: complete actor-input boundary | Audit and constrain both policy paths, tools and continuation: observation, brief, summary, memory, recent events, offered actions, refusals and UI. Preserve open attempts when true executability is unknown. Depends on information-delivery target contract; J4 and E5 depend on I0 evidence. | Run/context view: select Actor mode and switch between Mara and Bo, then return to Analyst mode; open the source of each factual input, then continue and retry a delivery. Hidden report details stay absent from every unauthorized actor surface, including labels and errors; the analyst can inspect exact inputs. Broken: a filtered report appears in a global summary or resumed memory. |
 | I1: one concern without forced persuasion | After I0, represent independent actual condition, claim/delivery, actor-owned stance/assent and institutional hold under the guide's stated procedure. Reuse authoring, delivery and resident seams; preserve old scripted rules as fixtures. | Single-concern demonstration: open public dashboard, Mara's report, Bo's different report, their expressed responses, the review result and activation checks. Public hold legitimately implies failed validation here; private severity/remedy details differ. Delivery changes neither technical state nor assent. Passing revalidation clears only the technical hold. Broken: receiving a warning automatically withdraws support, or elapsed review time cures the defect. |
 
-Implementation merged in PR #379 at `f4b7afab183691df0e364a624a275876bcddb9ba`. The [I0/I1 acceptance entries](../planning/open-attempt/acceptance-criteria.json) use the existing World Builder Actor/Analyst controls. They remain built but unverified as complete deployed demonstrations until an inspected production run and working share link are recorded; no agent status substitutes for Brian's own judgment. Repair evidence (`evidence/i0-i1/repair-verification.txt`, in git `c625220`) records focused checks, saved-world replay, exact counterexample review and privacy scan; integration-2 (`evidence/i0-i1/local-integration-2/TRACE_READ.md`, in git `c625220`) remains failed acceptance evidence. Reuse existing run/context views where possible; a new cognition framework or custom physical engine is outside scope. The benefit of I0 first is shared secrecy for influence and credentials; its cost is inspecting the complete input assembly before adding visible estimator behavior. I1 then addresses the original influence question with minimal new world structure. New adapters stay conditional on a concrete investigation. Scientific actor-model adequacy remains a separate empirical uncertainty, never an I0 leakage substitute.
+Implementation merged in PR #379 at `f4b7afab183691df0e364a624a275876bcddb9ba`. The I0/I1 acceptance entries (archived at `fc4d883:docs/planning/open-attempt/acceptance-criteria.json`) use the existing World Builder Actor/Analyst controls. They remain built but unverified as complete deployed demonstrations until an inspected production run and working share link are recorded; no agent status substitutes for Brian's own judgment. Repair evidence (`evidence/i0-i1/repair-verification.txt`, in git `c625220`) records focused checks, saved-world replay, exact counterexample review and privacy scan; integration-2 (`evidence/i0-i1/local-integration-2/TRACE_READ.md`, in git `c625220`) remains failed acceptance evidence. Reuse existing run/context views where possible; a new cognition framework or custom physical engine is outside scope. The benefit of I0 first is shared secrecy for influence and credentials; its cost is inspecting the complete input assembly before adding visible estimator behavior. I1 then addresses the original influence question with minimal new world structure. New adapters stay conditional on a concrete investigation. Scientific actor-model adequacy remains a separate empirical uncertainty, never an I0 leakage substitute.
 
 ## Whole-attempt coverage follow-up (Q36)
 
@@ -538,7 +538,7 @@ Source: Brian, 2026-11-13, “i approve proceed”, following the recommendation
 
 **Reviewable result:** the existing attempt detail explains that no part was carried out and asks for one concrete operation. Analyst detail preserves the text and coverage. Test both resident information modes, judge enabled/disabled, no request delivery, installed-composite acceptance and ordinary missing-rule routing. This is a correction through the existing interpreter/runner/UI seams; no engine, scheduler or cognition capability is added.
 
-Bounded evidence: whole-attempt trace read (`evidence/open-attempt/whole-attempt-coverage/TRACE_READ.md`, in git `c625220`). Three native interpreter calls cost measured $0.00097666: the exact Mara case records concern, the repair control is unchanged, and the true compound is safely rejected after the model omits required quote evidence. Actual restored-world engine replay commits only Mara's stance, while the compound branch changes nothing and calls no judge. These are recorded-input checks, not a fresh autonomous policy run. A4 retains the visible clarification and unchanged-state demonstration without claiming its older full inspector requirement complete. [Open the compound replay](../../proposals/open-attempt/review-page/coverage-compound.html) and [Mara replay](../../proposals/open-attempt/review-page/coverage-mara.html).
+Bounded evidence: whole-attempt trace read (`evidence/open-attempt/whole-attempt-coverage/TRACE_READ.md`, in git `c625220`). Three native interpreter calls cost measured $0.00097666: the exact Mara case records concern, the repair control is unchanged, and the true compound is safely rejected after the model omits required quote evidence. Actual restored-world engine replay commits only Mara's stance, while the compound branch changes nothing and calls no judge. These are recorded-input checks, not a fresh autonomous policy run. A4 retains the visible clarification and unchanged-state demonstration without claiming its older full inspector requirement complete. Historical static replay pages archived at `fc4d883:proposals/open-attempt/review-page/coverage-{compound,mara}.html`.
 
 ## Preserve polarity and public referents (Q36 correction)
 
