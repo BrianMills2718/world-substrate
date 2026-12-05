@@ -495,11 +495,11 @@ schedule = "offline, by hand or by tests"
 
 [[processes]]
 name = "probes"
-what = "Historical milestone probes and experiments (M3 overheat, M4 spill, transfer replay, policy runs, authoring experiment, JEV estimator)."
+what = "Historical milestone probes and experiments (transfer replay, policy runs, authoring experiment)."
 source = "scripts/run_llm_policy.py:106"
 routes = []
 changes = ["Run"]
-writes = ["world-substrate-m3-authoring/v0", "world-substrate-m4-spill/v0", "world-substrate-replay-receipt/v1", "world-substrate-policy-run/v0", "world-substrate-policy-comparison/v0", "world-substrate-authoring-experiment/v0", "world-substrate-jev-estimator-probe/v0"]
+writes = ["world-substrate-replay-receipt/v1", "world-substrate-policy-run/v0", "world-substrate-policy-comparison/v0", "world-substrate-authoring-experiment/v0"]
 schedule = "offline, by hand"
 
 [[processes]]
@@ -929,18 +929,6 @@ written_by = ["reference_tooling"]
 writers = [{ file = "scripts/extract_castaway_fixture.py", function = "stable_payload", line = 83 }]
 
 [[records]]
-name = "world-substrate-m3-authoring/v0"
-scope = "probe"
-written_by = ["probes"]
-writers = [{ file = "scripts/run_overheat_assay_probe.py", function = "run_overheat_assay_probe", line = 100 }]
-
-[[records]]
-name = "world-substrate-m4-spill/v0"
-scope = "probe"
-written_by = ["probes"]
-writers = [{ file = "scripts/run_spill_assay_probe.py", function = "run_spill_assay_probe", line = 121 }]
-
-[[records]]
 name = "world-substrate-replay-receipt/v1"
 scope = "probe"
 written_by = ["probes"]
@@ -963,15 +951,6 @@ name = "world-substrate-authoring-experiment/v0"
 scope = "probe"
 written_by = ["probes"]
 writers = [{ file = "scripts/run_authoring_experiment.py", function = "main", line = 345 }]
-
-[[records]]
-name = "world-substrate-jev-estimator-probe/v0"
-scope = "probe"
-written_by = ["probes"]
-writers = [
-  { file = "scripts/run_jev_estimator_probe.py", function = "run_live", line = 243 },
-  { file = "scripts/run_jev_estimator_probe.py", function = "dry_run", line = 267 },
-]
 
 # ------------------------------------------------- any-scenario pipeline records --
 # Files the pipeline writes into a model folder (runs/<name>-<stamp>/) or a run
@@ -1135,31 +1114,11 @@ attempt_fields = ["belief", "cited_observations", "choice", "offered_index", "un
 # world-substrate-stock-map, -outflow-coverage, -extreme-conditions, -behavior-anomaly,
 # -rule-writer, -sensing-map, -resident-attempt.
 
-# Retained evidence folders (spikes/any-scenario-2026-10/evidence/<folder>). Copies of
-# model and run folders, some files gzipped or renamed by hand (frame-*.png, *.log).
-[[pipeline.evidence]]
-folder = "truck"
-holds = "Truck scenario: model files, run/ (events, attempts, summary, after-run bundle and causal model with a mid-run tow rule), resident-models/ (two other resident model families)"
-
-[[pipeline.evidence]]
-folder = "hospital"
-holds = "Hospital scenario: generated/ (model with checks), full/ (model plus c2 extreme-conditions results), run/"
-
-[[pipeline.evidence]]
-folder = "linked"
-holds = "Linked process participants (PR #136): truck/ and hospital/ models and runs, hospital-pipeline/ and hospital-pipeline-attempts/ (per-round causal and checks files)"
-
-[[pipeline.evidence]]
-folder = "scenario-spec"
-holds = "ScenarioSpecV1 port (plan scenario-spec-adoption): the recorded Cybernetic Influence pencil draft used by tests/test_scenario_spec.py, and the drift-test output before the model was updated"
-
+# Retained static replay evidence (spikes/any-scenario-2026-10/evidence/<folder>).
+# Non-deployed October 2026 spike dumps retired at fc4d883; only the Cloudflare-deployed native-run assets stay.
 [[pipeline.evidence]]
 folder = "waltzman-spec"
-holds = "Waltzman scenario on the scenario-spec path (plan scenario-spec-adoption): pipeline1/ (the first spec run's files and logs, used by the audit-repair tests), later runs and the agent run"
-
-[[pipeline.evidence]]
-folder = "waltzman"
-holds = "Waltzman scenario: model files, pipeline and gate logs, run/ with frames.html (the scenario_replay view probed for VIEW_COVERAGE)"
+holds = "Cloudflare-deployed static native-run replay (run2/run/frames.html and frame-*.png, copied by deploy/cloudflare/native-runs/build.sh)"
 
 # ------------------------------------------- substrate kinds a world can carry --
 

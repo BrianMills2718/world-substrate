@@ -8,11 +8,11 @@ The heuristics below are recommendations inferred from that direction. They do n
 
 ## What already exists
 
-- [Architecture](../architecture/arc42.md), [ODD](ODD.md), [domain](DOMAIN.md) and [metamodel](METAMODEL.md) document execution and representation. A discrete substrate inventory does not establish that continuous dynamics are outside the vision.
+- [Architecture](../architecture/arc42.md), [ODD](ODD.md) and [metamodel](METAMODEL.md) document execution and representation. A discrete substrate inventory does not establish that continuous dynamics are outside the vision.
 - [AI judge decisions](../plans/ai_judge.md#decided), approved November 9, distinguish constraints, decisions and norms. Another person's choice belongs to that person.
 - [Estimate rules](../plans/estimate_rules.md) is a draft, planning approved November 10. Its design defaults are agent inferences, not individually approved requirements or built capabilities.
 - Cybernetic Influence V3's [ontology and machinery note](https://github.com/BrianMills2718/cybernetic_influence_v3/blob/446fd57191614be1284655fa8970cf547783df6b/docs/research/general-purpose-simulator-ontology-and-machinery.md) separates existence from agency and describes people through goals, memories and beliefs rather than action scripts. Its [external review packet](https://github.com/BrianMills2718/cybernetic_influence_v3/blob/446fd57191614be1284655fa8970cf547783df6b/docs/research/028-general-simulator-external-review-packet.md) discusses deterministic, stochastic, learned and external authorities. These are research inputs pinned to donor revision `446fd57191614be1284655fa8970cf547783df6b`.
-- The [Waltzman lineage review](../audits/waltzman-lineage-review-2026-11-07.md) supplies historical critique. Later approved decisions govern where they differ. This guide supplies the missing connection between investigation requirements, modeling vocabulary and resource choices.
+- The Waltzman lineage review (`docs/audits/waltzman-lineage-review-2026-11-07.md`, retired at `fc4d883`; lesson 14 in [lessons](../wiki/lessons.md)) supplies historical critique. Later approved decisions govern where they differ. This guide supplies the missing connection between investigation requirements, modeling vocabulary and resource choices.
 
 ## A concrete example
 
@@ -291,7 +291,7 @@ This is a documentation pattern, not a new runtime schema or acceptance gate. Re
 
 ### Remaining questions
 
-These routes into the [existing ledger](../planning/open-questions.json) are not a duplicate status tracker. Definitions and evidence remain in [questions_src.py](../../tools/planning/questions_src.py).
+Key open questions carried in [arc42 section 11](../architecture/arc42.md#11-risks-and-technical-debt) and [roadmap](../../roadmap/README.md) (the retired multi-ledger JSON question tracker is preserved in git at `fc4d883:docs/planning/open-questions.json` and `fc4d883:tools/planning/questions_src.py`):
 
 | Existing questions | Settled principle; remaining evidence |
 | --- | --- |
@@ -305,14 +305,21 @@ These routes into the [existing ledger](../planning/open-questions.json) are not
 
 Review notes, November 12: source inventory found strong execution vocabulary but no unified modeling guide. Newer approved constraint/decision/norm distinctions and the existing consent counterexample are incorporated here. Remaining risks concern whether composed models preserve relevant causal and informational distinctions within their resource envelope.
 
-
 ### Attempt, operation, goal and coverage
 
 An **utterance** is all the actor's attempted-action text. An **operation** is what it concretely tries to do through an installed action interface. A **goal** is what it hopes that operation achieves; an **expected consequence** is what it predicts follows. These do not grant additional effects. “Withhold assent by recording concern” identifies recording as the concrete means; concern is not revocation of assent. A **compound attempt** tries independent operations; an **installed composite** is one reviewed interface whose mechanics cover their combination atomically. Quoted report content and coordinated instruments can belong to a single operation.
 
 **Coverage** is the interpreter's assessment that the chosen operation accounts for the whole utterance, retained with exact action and unrepresented quotes. It is model evidence, not a semantic proof. Fresh invalid or incomplete assessments produce an **interpretation rejection**: no partial action, rule creation or request delivery, and actor-safe clarification. A complete but unsupported operation is instead a **missing-rule case**, eligible for the existing judge path. Historical missing assessments mean **unassessed**, never complete. See [semantic-binding](../../openspec/specs/semantic-binding/spec.md) and the [bounded Q36 plan](../plans/open_attempt.md#whole-attempt-coverage-follow-up-q36).
 
-
 ### Polarity and reference binding
 
 An operation's meaning includes its object and polarity: recording non-assent is not positive assent. Negating an action, doubting its success and quoting negative words in a message are different. Likewise a person, their authority or credential, and their recorded position are distinct referents. Public examples of action arguments can identify an implied role/object; they do not establish permission, determine success or overwrite explicitly different arguments. The interpreter uses the same visibility-filtered actor_page forms as the actor, never hidden singleton/from fillers. This is contextual grounding within the existing call, not a second model judgment or proof against all misreadings. The retained six-round Bo/Ari failures motivate the [bounded repair](../plans/open_attempt.md#preserve-polarity-and-public-referents-q36-correction).
+
+## Prior art and formalisms
+
+Synthesized from the retired October 2026 flexible-simulator prior-art survey and September 2026 off-the-shelf candidates ledger (`docs/research/flexible-simulator-prior-art-2026-10.md` and `docs/research/off-the-shelf-candidates-2026-09-25.md` at `fc4d883`):
+
+- **Action & ramification formalisms:** PDDL / PDDL+ action schemas, processes, and events match our typed participant roles, checks, effects, and autonomous rules (composed with, not replacing, the governed-rules layer per Decision 006). Action languages (C+ / BC+) and Event Calculus trigger axioms ground our same-moment knock-on fixed-point settling inside one atomic commit (Decision 009).
+- **Rule lifecycle & adjudication:** Inform 7's `before / instead / check / carry out / after / report` rulebook shape grounds refusal-with-reason as a first-class outcome. For planned skill-shaped outcomes (open-attempt S3), Blades in the Dark action rolls (judge sets position/effect, code rolls against recorded rating) plus GURPS skill defaults prevent prose from overriding recorded capability.
+- **System & ontology vocabulary (zero code):** DEVS (external/internal/confluent transitions, ports, closure under coupling) separates actors, inert mechanisms, and organizations; BFO (disposition, function, role, capability, realization) separates affordances from state; ODD 2020 structures system documentation.
+- **Unadopted formal grounding candidates (for future work):** Effect/region systems (grounding read/write-scope enforcement), W3C PROV-O (standard provenance export for causal traces), Halpern–Pearl actual causation (grounding counterfactual intervention claims), Karagiannis & Kühn modelling-method vocabulary, and Mesa as a commodity ABM host when needed. Do not adopt closed/parser-bound runtimes (Inform 7, TADS, Dwarf Fortress, OASIS, AgentSociety, Jericho) or bare ECS engines without validated atomic commit.

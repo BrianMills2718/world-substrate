@@ -24,7 +24,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 C1R20_BUILD = FIXTURES / "c1r20_waltzman_build.json"
 C1R18 = FIXTURES / "c1r18_waltzman_world.json"
 PENCIL = FIXTURES / "pencil-c4-run17.json"
-TRUCK = REPO / "spikes/any-scenario-2026-10/evidence/truck"
+TRUCK = FIXTURES / "scenario_spec/truck_world.json"
 LEGAL = "info-legal-local-concern-to-country-two"
 
 
@@ -60,7 +60,8 @@ def _saved(path: Path) -> tuple[dict, dict]:
 
 
 def _truck() -> tuple[dict, dict]:
-    return json.loads((TRUCK / "bundle.json").read_text()), json.loads((TRUCK / "causal.json").read_text())
+    data = json.loads(TRUCK.read_text())
+    return data["bundle"], data["causal_model"]
 
 
 class PartWayCheckTests(unittest.TestCase):

@@ -71,94 +71,16 @@ layout:
   purpose: Reviewable attempt-from-belief design
   implements: []
   tests: []
-- path: docs/plans/declared-laws.goal.md
-  purpose: Launcher for the adopted declared-laws outcome
-  implements: []
-  tests: []
 - path: docs/plans/declared_laws.md
   purpose: Declared laws design and implementation sequence
-  implements: []
-  tests: []
-- path: docs/plans/declared_laws.verdicts.json
-  purpose: Retained planning/adoption record for declared laws; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/declared_laws/activation-facts.json
-  purpose: Retained planning/adoption record for declared laws; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/declared_laws/checklist.json
-  purpose: Retained planning/adoption record for declared laws; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/declared_laws/conformance-receipt.adoption-attempts.jsonl
-  purpose: Retained planning/adoption record for declared laws; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/declared_laws/conformance-receipt.adoption-decision.json
-  purpose: Retained planning/adoption record for declared laws; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/declared_laws/conformance-receipt.json
-  purpose: Retained planning/adoption record for declared laws; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/declared_laws/path-decision.json
-  purpose: Retained planning/adoption record for declared laws; substantive plan is
-    the adjacent Markdown authority
   implements: []
   tests: []
 - path: docs/plans/estimate_rules.md
   purpose: Typed estimates design and acceptance work
   implements: []
   tests: []
-- path: docs/plans/open-attempt.goal.md
-  purpose: Launcher for the adopted open-attempt outcome
-  implements: []
-  tests: []
 - path: docs/plans/open_attempt.md
   purpose: Open attempts and skill-roll design
-  implements: []
-  tests: []
-- path: docs/plans/open_attempt.verdicts.json
-  purpose: Retained planning/adoption record for open attempts; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/open_attempt/activation-facts.json
-  purpose: Retained planning/adoption record for open attempts; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/open_attempt/checklist.json
-  purpose: Retained planning/adoption record for open attempts; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/open_attempt/conformance-receipt.adoption-attempts.jsonl
-  purpose: Retained planning/adoption record for open attempts; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/open_attempt/conformance-receipt.adoption-decision.json
-  purpose: Retained planning/adoption record for open attempts; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/open_attempt/conformance-receipt.json
-  purpose: Retained planning/adoption record for open attempts; substantive plan is
-    the adjacent Markdown authority
-  implements: []
-  tests: []
-- path: docs/plans/open_attempt/path-decision.json
-  purpose: Retained planning/adoption record for open attempts; substantive plan is
-    the adjacent Markdown authority
   implements: []
   tests: []
 - path: roadmap/AGENTS.md
@@ -233,30 +155,10 @@ layout:
   purpose: Required behavior and scenarios for world catalog
   implements: []
   tests: []
-- path: docs/plans/declared_laws.path-decision.json
-  purpose: Current filename compatibility record preserving the declared laws planning
-    route
-  implements: []
-  tests: []
-- path: docs/plans/open_attempt.path-decision.json
-  purpose: Current filename compatibility record preserving the open attempt planning
-    route
-  implements: []
-  tests: []
-- path: docs/plans/ai_judge.path-decision.json
-  purpose: Current filename compatibility record preserving the ai judge planning
-    route
-  implements: []
-  tests: []
-- path: docs/plans/estimate_rules.path-decision.json
-  purpose: Current filename compatibility record preserving the estimate rules planning
-    route
-  implements: []
-  tests: []
 - path: src/world_substrate/__init__.py
   purpose: 'Neutral deterministic substrate for inspectable reference worlds'
   implements: []
-  tests: [tests/test_action_authoring.py, tests/test_actor_information.py, tests/test_actor_report_delivery.py, tests/test_advance_events.py, tests/test_any_scenario_poc.py, tests/test_attempt_coverage.py, tests/test_authored_write_types.py, tests/test_authoring.py, tests/test_boiling.py, tests/test_build_quality.py, tests/test_composed_living_scene_renderer.py, tests/test_compound_attempt_flow.py, tests/test_consequence_report.py, tests/test_contract_status.py, tests/test_drink.py, tests/test_first_fill.py, tests/test_give_exchange.py, tests/test_greenhouse_world.py, tests/test_greenhouse_zero_review.py, tests/test_inhabited_facility.py, tests/test_initial_actor_knowledge.py, tests/test_interpreter_public_bindings.py, tests/test_judge.py, tests/test_judge_rulings.py, tests/test_kitchen_world.py, tests/test_knock_on_unbounded.py, tests/test_laws.py, tests/test_linked_process_participants.py, tests/test_living_scene.py, tests/test_living_scene_information_feedback.py, tests/test_living_scene_layout.py, tests/test_living_scene_renderer.py, tests/test_native_coordination.py, tests/test_observability_fields.py, tests/test_observation_seam.py, tests/test_open_attempt.py, tests/test_overheat_assay.py, tests/test_owner_ref.py, tests/test_policy_seam.py, tests/test_pour.py, tests/test_relational_mechanics.py, tests/test_report_effect.py, tests/test_rule_authority.py, tests/test_run_authored_world.py, tests/test_run_stop.py, tests/test_runtime_component_replay.py, tests/test_scenario_spec.py, tests/test_semantic_relation.py, tests/test_spill.py, tests/test_substrate_generality.py, tests/test_transfer.py, tests/test_unowned.py, tests/test_waltzman_composed_v2.py, tests/test_waltzman_living_scene_adapter.py, tests/test_waltzman_living_scene_profile.py, tests/test_waltzman_projection.py, tests/test_waltzman_world.py, tests/test_workshop_world.py, tests/test_world_builder_service.py, tests/test_world_scene_bridge.py, tests/test_write_scope.py]
+  tests: [tests/test_action_authoring.py, tests/test_actor_information.py, tests/test_actor_report_delivery.py, tests/test_advance_events.py, tests/test_attempt_coverage.py, tests/test_authored_write_types.py, tests/test_authoring.py, tests/test_boiling.py, tests/test_build_quality.py, tests/test_composed_living_scene_renderer.py, tests/test_compound_attempt_flow.py, tests/test_consequence_report.py, tests/test_contract_status.py, tests/test_drink.py, tests/test_first_fill.py, tests/test_give_exchange.py, tests/test_greenhouse_world.py, tests/test_greenhouse_zero_review.py, tests/test_inhabited_facility.py, tests/test_initial_actor_knowledge.py, tests/test_interpreter_public_bindings.py, tests/test_judge.py, tests/test_judge_rulings.py, tests/test_kitchen_world.py, tests/test_knock_on_unbounded.py, tests/test_laws.py, tests/test_linked_process_participants.py, tests/test_living_scene.py, tests/test_living_scene_information_feedback.py, tests/test_living_scene_layout.py, tests/test_living_scene_renderer.py, tests/test_native_coordination.py, tests/test_observability_fields.py, tests/test_observation_seam.py, tests/test_open_attempt.py, tests/test_overheat_assay.py, tests/test_owner_ref.py, tests/test_policy_seam.py, tests/test_pour.py, tests/test_relational_mechanics.py, tests/test_report_effect.py, tests/test_rule_authority.py, tests/test_run_authored_world.py, tests/test_run_stop.py, tests/test_runtime_component_replay.py, tests/test_scenario_spec.py, tests/test_semantic_relation.py, tests/test_spill.py, tests/test_substrate_generality.py, tests/test_transfer.py, tests/test_unowned.py, tests/test_waltzman_composed_v2.py, tests/test_waltzman_living_scene_adapter.py, tests/test_waltzman_living_scene_profile.py, tests/test_waltzman_projection.py, tests/test_waltzman_world.py, tests/test_workshop_world.py, tests/test_world_builder_service.py, tests/test_world_scene_bridge.py, tests/test_write_scope.py]
 - path: src/world_substrate/action_authoring.py
   purpose: 'Compile constrained authored action mechanics into ordinary ActionRules'
   implements: [causal-model-authoring/actor-authored-report-exposure, causal-model-authoring/authority-is-derived-not-claimed, causal-model-authoring/discovery-cap-current-code, causal-model-authoring/one-declaration-per-action-kind, causal-model-authoring/processes-timing-and-linked-participants-current-code, causal-model-authoring/review-and-execution-boundary, causal-model-authoring/supported-state-surface, causal-model-authoring/terminal-condition]
@@ -300,7 +202,7 @@ layout:
 - path: src/world_substrate/mechanisms/__init__.py
   purpose: 'Reusable registered mechanism families'
   implements: []
-  tests: [tests/test_advance_events.py, tests/test_any_scenario_poc.py, tests/test_linked_process_participants.py, tests/test_observation_seam.py, tests/test_overheat_assay.py, tests/test_rule_authority.py, tests/test_scenario_spec.py, tests/test_spill.py, tests/test_write_scope.py]
+  tests: [tests/test_advance_events.py, tests/test_linked_process_participants.py, tests/test_observation_seam.py, tests/test_overheat_assay.py, tests/test_rule_authority.py, tests/test_scenario_spec.py, tests/test_spill.py, tests/test_write_scope.py]
 - path: src/world_substrate/mechanisms/damage.py
   purpose: 'Overheat damage: an adjacent mechanic authored offline for the M3 experiment'
   implements: []
@@ -320,7 +222,7 @@ layout:
 - path: src/world_substrate/mechanisms/time.py
   purpose: 'Registered time and actor-maintenance processes for the first probe'
   implements: []
-  tests: [tests/test_advance_events.py, tests/test_any_scenario_poc.py, tests/test_linked_process_participants.py, tests/test_rule_authority.py, tests/test_scenario_spec.py, tests/test_write_scope.py]
+  tests: [tests/test_advance_events.py, tests/test_linked_process_participants.py, tests/test_rule_authority.py, tests/test_scenario_spec.py, tests/test_write_scope.py]
 - path: src/world_substrate/model.py
   purpose: 'Typed canonical state records for the first neutral vertical'
   implements: [transition-engine/core-engine-operations-snapshot-and-replay, transition-engine/core-records-entity, transition-engine/core-records-world]

@@ -1,6 +1,6 @@
 # System map
 
-Question: which code units is the World Builder made of, and what does each do? Units are the globs in `system_model.units` of `docs/planning/planning-package.json`.
+Question: which code units is the World Builder made of, and what does each do?
 
 ```mermaid
 flowchart LR
@@ -62,19 +62,10 @@ flowchart LR
 | --- | --- |
 | `smallville` | Off-the-shelf scene viewer: room map, graph, replay; embedded by the World Builder run view. |
 
-## Describe-any-scenario pipeline (spikes)
+## Describe-any-scenario compiler modules (spikes)
 
 | Unit | What it does |
 | --- | --- |
-| `c2_extreme` | C2: the extreme-conditions check (a needed resource set to zero) on the full model and on the same model with the resource removed |
-| `checks` | Layer 1 checks (Decision 007) on a compiled world model, by simulation, not by reading code. |
-| `compile_spec` | Compile a ScenarioSpecV1 into a World Substrate bundle and causal model (plan scenario-spec-adoption, check S2). |
-| `midrun` | Layer 3 (Decision 007): the game master writes a rule mid-run when a resident attempts something no rule covers. |
-| `model_scenario` | Layer 1 modeling step (Decision 007): plain-language scenario -> checked world model. |
-| `render_run` | C5: render a run's recorded Engine events with the World Builder's existing automatic replay. |
-| `rule_writer` | Single-rule writer (Decision 007 layer 3, also used for layer 1 repairs). |
-| `run_scenario` | Layer 2 runtime (Decision 007): LLM residents on Concordia, World Substrate Engine as sole authority. |
-| `scenario_spec` | ScenarioSpecV1: the describe-any-scenario world definition (plan scenario-spec-adoption, check S1). |
-| `spec_pipeline` | The scenario-spec path of the describe-any-scenario pipeline (plan scenario-spec-adoption, check S4). |
-| `spend` | Total model spend for this plan: every llm_client call whose trace id starts with 'any-scenario'. |
-
+| `compile_spec` | Compile a ScenarioSpecV1 into a World Substrate bundle and causal model (imported by `scripts/people_world.py`). |
+| `scenario_spec` | ScenarioSpecV1: the describe-any-scenario world definition. |
+| `spec_pipeline` | The scenario-spec pipeline helpers imported by `scripts/people_world.py`. |

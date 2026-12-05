@@ -86,12 +86,11 @@ Verdict: compliant, 1 pending
 - [x] freshness package is current: ok
 <!-- /planning-compliance-checklist -->
 
-
 This is the plan's own package. The repository's package (`docs/planning/planning-package.json`, page
 `proposals/planning-package/review-page/`) covers the whole repository; its plan part now points at this plan,
 and both share the checks, open-questions ledger, models and diagrams rebuilt by `tools/planning/` (Q41).
 
-Review page: [proposals/declared-laws/review-page/](../../proposals/declared-laws/review-page/index.html), live at
+Historical review page (`proposals/declared-laws/review-page/index.html`, retired at `fc4d883`), live at
 <https://hive.brianmills.dev/plans/world-substrate/main/proposals/declared-laws/review-page/>.
 
 ## Actor and result
@@ -173,7 +172,7 @@ to the review.
 | --- | --- |
 | A move's candidate state is checked for writes outside its declared scope and refused whole | `Engine.apply`, `src/world_substrate/engine.py:686-720` |
 | Knock-on effects settle in waves inside the same commit | `_settle`, `engine.py:896`; Decision 009 |
-| Effects are rows `{participant, path, op: set|add|subtract, value}` | `EFFECT_OPS`, `src/world_substrate/action_authoring.py:42`; rows read at `:1052`, applied at `:1109` |
+| Effects are rows `{participant, path, op: set / add / subtract, value}` | `EFFECT_OPS`, `src/world_substrate/action_authoring.py:42`; rows read at `:1052`, applied at `:1109` |
 | A process (tick or knock-on) that writes outside its scope raises `ScopeViolation` and the state is restored (`engine.py:1005-1015`). A moment is refused only for `reaction_limit`, `_settle` returning `None`: in `Engine.apply` through `_reject` with the move's rule id (`engine.py:760-781`), in `Engine.advance` through `_refuse_round` with the process's rule id, which ends the advance (`engine.py:858-866`, `:871-895`) | `src/world_substrate/engine.py` |
 | A world-specific conservation check exists for one reference world only, "not a substrate law" | `assay_conservation`, `src/world_substrate/assay.py:269` |
 | A read-only derived view pairs two give events into one exchange | `src/world_substrate/exchange.py:68` |
@@ -344,7 +343,7 @@ Each slice is its own pull request and leaves a working World Builder.
 - Model: [docs/model/ODD.md](../model/ODD.md); relied on: RULE-ATOMIC-COMMIT-OR-REFUSAL (a law breach changes
   nothing), RULE-DERIVED-AUTHORITY. Adds: `world-law` (the bundle's `laws`), `law-check` (status `law_breach`),
   `rules-review` (the build record's `review_findings`). Each is a node in
-  [docs/model/domain.graph.json](../model/domain.graph.json) marked "in documents only" until its slice builds it.
+  `docs/model/domain.graph.json` (retired at `fc4d883`) marked "in documents only" until its slice builds it.
 - Scope: this repository's own model, linked from `docs/wiki/README.md`; the scientific-hypergraph mapping is unchanged.
 - Each slice updates ODD.md, `world_substrate_model.toml` and `tests/test_system_model.py` in the same pull request;
   the drift test must fail on a renamed field before it passes. Views: `owner_run_log` and `home` must show the laws,
@@ -387,6 +386,7 @@ Per candidate:
 | Concordia contrib `stock_flow_ledger.py` | bounded exception (semantics borrowed, code not adopted) | holders, an outside boundary, `is_conserved`; its fixed operation set is the fixed-move-types design Brian rejected (D4) |
 | LLM+P, Guan et al. 2023, AutoToS, WorldCoder | compose (method) | a model writes the world model and an outside validator feeds named corrections back to it (Pieces 2 and 3) |
 | Huang et al. 2023, SCORE, Wataoka et al. 2024 | reuse (finding) | the reviewer must be a different model and context from the writer (Piece 3) |
+
 Owner: World Substrate's rules layer. Parallel-implementation check: one commit path; `grep -n "def apply"
 src/world_substrate/engine.py` stays one hit and `law_breaches` has one caller per commit site.
 
@@ -460,9 +460,9 @@ are about $0.60. The visitor allowance stays $3/day.
 
 ## Activation facts
 
-Recorded in [activation-facts.json](declared_laws/activation-facts.json): shared mechanism yes (the engine and
+Recorded in `declared_laws/activation-facts.json` (retired at `fc4d883`): shared mechanism yes (the engine and
 the build serve every world), one empirical comparison (Q44, see Evaluation design), LLM central yes, spend yes (owner
-allowance), deploys yes (see Deployment). Route: [path-decision.json](declared_laws/path-decision.json), reset: this re-plans the World Builder's
+allowance), deploys yes (see Deployment). Route: `declared_laws/path-decision.json` (retired at `fc4d883`), reset: this re-plans the World Builder's
 validation after the one-check-per-bug approach hit an implementation obstacle (pencil2-pencil14), with no single
 identified fix. One writer still runs the slices in order. The plan copies
 established methods but claims conformance to none, so `claims_external_standard` is false.
