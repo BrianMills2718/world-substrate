@@ -4,7 +4,7 @@ unexport GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_COMMON_DIR GIT_OBJE
 UV ?= uv
 # The merge gate (ship runs `make check`): links, authority, pinned sources, trace reads and the test suite.
 check: planning-check
-	$(UV) run -q --no-project --python 3.12 --with pydantic --with pyyaml --with pytest --with pytest-xdist --with gdm-concordia==2.4.0 python scripts/check_project.py
+	$(UV) run -q --no-project --python 3.12 --with pydantic --with pyyaml --with jinja2 --with pytest --with pytest-xdist --with gdm-concordia==2.4.0 python scripts/check_project.py
 # AES canonical Lockstep. The planning/source subset is mandatory at merge.
 # Full legacy trace linkage remains a separate failing conformance target; it is not downgraded.
 # Installation and plan-format checks do not certify runtime coverage.
